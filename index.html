@@ -15,6 +15,7 @@
         <span class="brand-title">Matsnawi</span>
         <span class="brand-subtitle">DIGITAL READER</span>
       </div>
+      <button class="icon-button" id="searchButton" aria-label="Cari bait">⌕</button>
       <button class="icon-button" id="themeButton" aria-label="Ganti tema">◐</button>
     </header>
 
@@ -25,6 +26,8 @@
           <button class="icon-button small" id="closeMenu" aria-label="Tutup daftar isi">×</button>
         </div>
         <div id="chapterList" class="chapter-list"></div>
+        <div class="sidebar-section-title">PENANDA BUKU</div>
+        <div id="bookmarkList" class="bookmark-list"><p class="empty-state">Belum ada bait tersimpan.</p></div>
         <div class="sidebar-tools">
           <label class="file-button">
             Buka EPUB
@@ -59,6 +62,14 @@
       </section>
     </main>
     <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <section class="search-panel" id="searchPanel" aria-label="Pencarian bait" hidden>
+      <div class="search-card">
+        <div class="search-head"><strong>Cari dalam Matsnawi</strong><button class="icon-button small" id="closeSearch" aria-label="Tutup pencarian">×</button></div>
+        <input id="searchInput" class="search-input" type="search" placeholder="Cari kata, frasa, atau nomor bait…" autocomplete="off">
+        <p class="search-hint">Pencarian mencakup teks Indonesia, Inggris, dan penjelasan.</p>
+        <div id="searchResults" class="search-results"><p class="empty-state">Ketik untuk mulai mencari.</p></div>
+      </div>
+    </section>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
   <script type="module" src="/src/main.js"></script>

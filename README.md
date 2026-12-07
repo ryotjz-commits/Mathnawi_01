@@ -38,3 +38,10 @@ EPUB dibuka dari penyimpanan perangkat dan dirender di dalam aplikasi. EPUB tida
 - Folder `android/` sengaja tidak disimpan di repo; workflow membuat proyek Android saat build.
 - Dependency versi dipatok di `package.json`; setelah `npm install`, sebaiknya commit juga `package-lock.json` agar build berikutnya lebih konsisten.
 - Jangan masukkan teks terjemahan berhak cipta ke repo publik kecuali Anda memiliki izin yang sesuai.
+
+
+## Fitur navigasi lanjutan
+- Daftar isi menampilkan bait per bab dan dapat langsung menuju bait pilihan.
+- Pencarian mencakup teks Indonesia, Inggris, penjelasan, dan nomor bait.
+- Penanda buku mendukung banyak bait, dapat dibuka kembali, dan dapat dihapus.
+- Progres baca terakhir disimpan otomatis di perangkat.
