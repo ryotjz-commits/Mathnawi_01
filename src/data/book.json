@@ -1,1 +1,23 @@
-
+{
+  "title": "Matsnawi",
+  "author": "Jalaluddin Rumi",
+  "language": "id",
+  "chapters": [
+    {
+      "title": "Bab 1 — Suling Bambu",
+      "intro": "Contoh struktur data. Ganti teks contoh ini dengan terjemahan yang telah diverifikasi.",
+      "verses": [
+        { "number": 1, "text": "Dengarkanlah bagaimana suling bambu berkisah, mengadukan perpisahan." },
+        { "number": 2, "text": "Sejak dipisahkan dari rumpun bambu, ratapannya membuat lelaki dan perempuan menangis." },
+        { "number": 3, "text": "Aku menghendaki dada yang terkoyak oleh perpisahan, agar dapat kujelaskan kepedihan kerinduan." }
+      ]
+    },
+    {
+      "title": "Bab 2 — Contoh Bab",
+      "intro": "Bab contoh untuk menguji navigasi antarbab.",
+      "verses": [
+        { "number": 1, "text": "Ini adalah bait contoh. Silakan ganti dengan teks edisi yang digunakan." }
+      ]
+    }
+  ]
+}
