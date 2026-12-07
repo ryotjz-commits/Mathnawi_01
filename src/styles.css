@@ -139,3 +139,28 @@ button { color: inherit; font: inherit; cursor: pointer; }
   .verse.is-current { padding-left: 9px; margin-left: -11px; }
   .verse-description { padding: 12px; }
 }
+
+
+/* Navigasi bait, pencarian, dan penanda buku */
+.sidebar-section-title { color: var(--muted); font-size: 9px; letter-spacing: .16em; font-weight: 700; margin: 22px 8px 8px; }
+.chapter-group { display: grid; gap: 3px; }
+.chapter-heading { font-weight: 700; color: var(--ink); padding-bottom: 7px; }
+.verse-nav-item { border: 0; background: transparent; text-align: left; color: var(--muted); padding: 8px 12px 8px 22px; border-radius: 8px; font-size: 12px; }
+.verse-nav-item.active { color: var(--accent); background: var(--paper); font-weight: 700; }
+.bookmark-list { display: grid; gap: 5px; max-height: 26vh; overflow: auto; }
+.bookmark-row { display: flex; align-items: center; gap: 5px; }
+.bookmark-link { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); text-align: left; padding: 9px 8px; font-size: 11px; border-radius: 7px; }
+.bookmark-remove { border: 0; background: transparent; color: var(--muted); font-size: 18px; padding: 4px 9px; }
+.empty-state { color: var(--muted); font-size: 11px; line-height: 1.6; padding: 4px 8px; }
+.search-panel { position: fixed; z-index: 30; inset: 0; display: grid; place-items: start center; padding: max(10vh, 50px) 16px 20px; background: #0009; }
+.search-panel[hidden] { display: none; }
+.search-card { width: min(100%, 620px); max-height: 78vh; display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 20px 70px #0003; }
+.search-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.search-head strong { font: 600 17px Literata, Georgia, serif; }
+.search-input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; background: var(--paper); color: var(--ink); font: inherit; outline-color: var(--accent); }
+.search-hint { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.search-results { overflow: auto; display: grid; gap: 5px; }
+.search-result { display: grid; gap: 5px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: transparent; text-align: left; }
+.search-result-meta { color: var(--accent); font-size: 10px; font-weight: 700; }
+.search-result-text { color: var(--ink); font: 13px/1.6 Literata, Georgia, serif; }
+@media (min-width: 850px) { .sidebar { overflow: auto; } }
