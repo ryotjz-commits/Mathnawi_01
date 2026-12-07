@@ -211,3 +211,73 @@ button { color: inherit; font: inherit; cursor: pointer; }
   .library-head h2 { font-size:21px; }
   .detail-toggle { padding:5px 8px; }
 }
+
+
+/* Hierarki rak buku: Buku -> subbab -> file JSON */
+.library-group-label {
+  margin: 18px 2px 9px;
+  color: var(--muted);
+  font: 600 9px/1.4 Inter,system-ui,sans-serif;
+  letter-spacing: .16em;
+}
+.library-group-label:first-child { margin-top: 4px; }
+.library-book-group {
+  margin: 0 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.library-book-group > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  cursor: pointer;
+  list-style: none;
+}
+.library-book-group > summary::-webkit-details-marker { display: none; }
+.library-book-group > summary::before {
+  content: '+';
+  color: var(--accent);
+  font-size: 17px;
+  line-height: 1;
+  margin-right: 2px;
+}
+.library-book-group[open] > summary::before { content: '−'; }
+.library-book-title {
+  flex: 1;
+  color: var(--ink);
+  font: 600 15px/1.4 Literata,Georgia,serif;
+}
+.library-book-meta {
+  color: var(--muted);
+  font: 500 9px/1.4 Inter,system-ui,sans-serif;
+  white-space: nowrap;
+}
+.library-section-list {
+  display: grid;
+  gap: 7px;
+  padding: 0 10px 11px 26px;
+}
+.library-section {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+}
+.library-section-title {
+  font: 600 12px/1.45 Inter,system-ui,sans-serif;
+}
+.library-section-meta {
+  color: var(--muted);
+  font: 400 10px/1.5 Inter,system-ui,sans-serif;
+}
+.imported-label { margin-top: 22px; }
+.imported-book { margin-bottom: 9px; }
