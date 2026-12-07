@@ -1,0 +1,19 @@
+{
+  "title": "Matsnawi",
+  "description": "Perpustakaan digital Matsnawi karya Jalaluddin Rumi.",
+  "books": [
+    {
+      "id": "book-1",
+      "title": "Bab 1 — Suling Bambu",
+      "description": "Pembukaan kisah tentang nyanyian seruling.",
+      "sections": [
+        {
+          "id": "bab1-sub1",
+          "title": "Subbab 1 — Suling Bambu",
+          "file": "bab1-sub1.json",
+          "description": "Bait 1–34"
+        }
+      ]
+    }
+  ]
+}
