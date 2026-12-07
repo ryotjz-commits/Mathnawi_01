@@ -143,6 +143,7 @@ export function initReader(app, toast) {
       chapterIndex: app.chapterIndex,
       verseIndex: app.verseIndex
     }));
+    document.dispatchEvent(new CustomEvent('reader:rendered'));
   }
 
   function load(data) {
@@ -201,4 +202,8 @@ export function initReader(app, toast) {
 
   app.render = render;
   app.loadBook = load;
+  app.getCurrentVerse = () => {
+    const chapter = app.chapters[app.chapterIndex];
+    return chapter?.verses?.[app.verseIndex] || null;
+  };
 }
