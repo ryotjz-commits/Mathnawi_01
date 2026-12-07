@@ -1,0 +1,6 @@
+{
+  "appId": "id.novia.matsnawireader",
+  "appName": "Matsnawi Reader",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

@@ -1,0 +1,40 @@
+# Matsnawi Reader — Starter
+
+Fondasi aplikasi pembaca Matsnawi berbasis Vite + Vanilla JavaScript + Capacitor Android.
+
+## Yang tersedia
+- Reader teks berbasis JSON (contoh data ada di `src/data/book.json`)
+- Membuka file EPUB lokal dengan epub.js
+- Navigasi bab, ukuran teks, tema terang/gelap
+- Menyimpan progres dan bookmark di localStorage
+- Layout mobile-first
+- Build APK debug melalui GitHub Actions
+
+## Jalankan lokal
+Butuh Node.js 20 atau lebih baru.
+
+```bash
+npm install
+npm run dev
+```
+
+## Build APK melalui GitHub Actions
+1. Buat repository GitHub baru.
+2. Upload seluruh isi folder starter ini ke branch `main`.
+3. Buka tab **Actions** dan izinkan workflow jika GitHub meminta.
+4. Jalankan workflow **Build Android APK** melalui tombol **Run workflow**, atau push commit ke `main`.
+5. Setelah selesai, buka hasil workflow dan unduh artifact `matsnawi-reader-debug-apk`.
+6. Ekstrak artifact ZIP; file di dalamnya adalah `app-debug.apk`.
+
+Workflow menghasilkan **APK debug untuk pengujian**, belum APK release yang ditandatangani untuk distribusi publik.
+
+## Format data JSON
+Setiap buku memiliki `title`, `author`, dan array `chapters`. Setiap chapter memiliki `title`, `intro`, dan array `verses`. Setiap bait memiliki `number` dan `text`.
+
+## Catatan EPUB
+EPUB dibuka dari penyimpanan perangkat dan dirender di dalam aplikasi. EPUB tidak otomatis dikonversi menjadi bait JSON. Untuk versi awal, EPUB dibaca sebagai dokumen dengan alur baca sendiri.
+
+## Catatan penting
+- Folder `android/` sengaja tidak disimpan di repo; workflow membuat proyek Android saat build.
+- Dependency versi dipatok di `package.json`; setelah `npm install`, sebaiknya commit juga `package-lock.json` agar build berikutnya lebih konsisten.
+- Jangan masukkan teks terjemahan berhak cipta ke repo publik kecuali Anda memiliki izin yang sesuai.

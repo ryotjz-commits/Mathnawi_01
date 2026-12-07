@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f0e4">
+  <meta name="description" content="Matsnawi Reader — pembaca digital karya Jalaluddin Rumi.">
+  <title>Matsnawi Reader</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button" id="menuButton" aria-label="Buka daftar isi">☰</button>
+      <div class="brand">
+        <span class="brand-title">Matsnawi</span>
+        <span class="brand-subtitle">DIGITAL READER</span>
+      </div>
+      <button class="icon-button" id="themeButton" aria-label="Ganti tema">◐</button>
+    </header>
+
+    <main class="reader-layout">
+      <aside class="sidebar" id="sidebar" aria-label="Daftar isi">
+        <div class="sidebar-head">
+          <span class="eyebrow">DAFTAR ISI</span>
+          <button class="icon-button small" id="closeMenu" aria-label="Tutup daftar isi">×</button>
+        </div>
+        <div id="chapterList" class="chapter-list"></div>
+        <div class="sidebar-tools">
+          <label class="file-button">
+            Buka EPUB
+            <input id="epubInput" type="file" accept=".epub,application/epub+zip">
+          </label>
+          <button class="text-button" id="loadSample">Muat contoh JSON</button>
+        </div>
+      </aside>
+
+      <section class="reading-area">
+        <div class="reader-toolbar">
+          <button class="text-button" id="previousButton">← Sebelumnya</button>
+          <span id="progressLabel" class="progress-label">Bab 1 · Bait 1</span>
+          <button class="text-button" id="nextButton">Berikutnya →</button>
+        </div>
+
+        <article class="reading-page" id="readingPage">
+          <p class="eyebrow" id="bookLabel">MATSAWNI · JALALUDDIN RUMI</p>
+          <h1 id="chapterTitle">Suling Bambu</h1>
+          <p class="chapter-intro" id="chapterIntro">Pembukaan kisah tentang nyanyian seruling.</p>
+          <div id="verseContainer" class="verse-container"></div>
+          <div id="epubViewer" class="epub-viewer" hidden></div>
+        </article>
+
+        <div class="bottom-toolbar">
+          <button class="round-button" id="fontDown" aria-label="Perkecil teks">A−</button>
+          <span class="font-label" id="fontLabel">Ukuran 20</span>
+          <button class="round-button" id="fontUp" aria-label="Perbesar teks">A+</button>
+          <span class="toolbar-spacer"></span>
+          <button class="round-button" id="bookmarkButton" aria-label="Simpan posisi">◇</button>
+        </div>
+      </section>
+    </main>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
