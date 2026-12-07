@@ -47,3 +47,28 @@ EPUB dibuka dari penyimpanan perangkat dan dirender di dalam aplikasi. EPUB tida
 - Progres baca terakhir disimpan otomatis di perangkat.
 
 \n## Rak Buku dan detail bait\n\n- Ketuk judul Matsnawi di header untuk membuka Rak Buku.\n- Tambahkan naskah melalui tombol Tambahkan JSON.\n- JSON tambahan disimpan secara lokal di perangkat (localStorage), tidak dikirim ke server.\n- Format array bait (`id`, `title`, `inggris`, `indo`, `description`) dan format buku `{ title, chapters }` didukung.\n- Teks Inggris dan keterangan disembunyikan secara default. Ketuk tombol kecil `EN` atau `CATATAN` untuk menampilkannya.\n- File bawaan berada di `src/data/bab1-sub1.json`.\n
+
+## Struktur Rak Buku: Bab dan Subbab
+
+Rak buku utama dikendalikan oleh `src/data/library.json`. Susun koleksi dengan hierarki `books` -> `sections`. Setiap `section` menunjuk ke satu file JSON melalui properti `file`. Contoh:
+
+```json
+{
+  "books": [
+    {
+      "id": "book-1",
+      "title": "Bab 1 — Suling Bambu",
+      "sections": [
+        {
+          "id": "bab1-sub1",
+          "title": "Subbab 1 — Suling Bambu",
+          "file": "bab1-sub1.json",
+          "description": "Bait 1–34"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Untuk menambahkan subbab baru: (1) letakkan file JSON di `src/data/`, (2) tambahkan entri baru ke `sections` pada `src/data/library.json`, dan (3) commit/push. Reader akan memuat file tersebut ke dalam rak buku saat aplikasi dibangun. JSON yang diimpor dari ponsel tetap muncul terpisah pada bagian **Naskah di Perangkat**.
