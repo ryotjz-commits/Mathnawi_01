@@ -11,10 +11,10 @@
   <div class="app-shell">
     <header class="topbar">
       <button class="icon-button" id="menuButton" aria-label="Buka daftar isi">☰</button>
-      <div class="brand">
+      <button class="brand brand-button" id="libraryButton" aria-label="Buka rak buku">
         <span class="brand-title">Matsnawi</span>
-        <span class="brand-subtitle">DIGITAL READER</span>
-      </div>
+        <span class="brand-subtitle">RAK BUKU · DIGITAL READER</span>
+      </button>
       <button class="icon-button" id="searchButton" aria-label="Cari bait">⌕</button>
       <button class="icon-button" id="themeButton" aria-label="Ganti tema">◐</button>
     </header>
@@ -68,6 +68,21 @@
         <input id="searchInput" class="search-input" type="search" placeholder="Cari kata, frasa, atau nomor bait…" autocomplete="off">
         <p class="search-hint">Pencarian mencakup teks Indonesia, Inggris, dan penjelasan.</p>
         <div id="searchResults" class="search-results"><p class="empty-state">Ketik untuk mulai mencari.</p></div>
+      </div>
+    </section>
+
+    <section class="library-panel" id="libraryPanel" aria-label="Rak buku Matsnawi" hidden>
+      <div class="library-card">
+        <div class="library-head">
+          <div><span class="eyebrow">PERPUSTAKAAN PRIBADI</span><h2>Rak Buku Matsnawi</h2></div>
+          <button class="icon-button small" id="closeLibrary" aria-label="Tutup rak buku">×</button>
+        </div>
+        <p class="library-intro">Kumpulan bab dan subbab yang tersedia di perangkat ini.</p>
+        <div id="libraryList" class="library-list"></div>
+        <label class="file-button library-import">+ Tambahkan JSON
+          <input id="jsonInput" type="file" accept=".json,application/json">
+        </label>
+        <p class="library-footnote">JSON yang ditambahkan disimpan secara lokal di perangkat ini.</p>
       </div>
     </section>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

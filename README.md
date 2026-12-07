@@ -45,3 +45,5 @@ EPUB dibuka dari penyimpanan perangkat dan dirender di dalam aplikasi. EPUB tida
 - Pencarian mencakup teks Indonesia, Inggris, penjelasan, dan nomor bait.
 - Penanda buku mendukung banyak bait, dapat dibuka kembali, dan dapat dihapus.
 - Progres baca terakhir disimpan otomatis di perangkat.
+
+\n## Rak Buku dan detail bait\n\n- Ketuk judul Matsnawi di header untuk membuka Rak Buku.\n- Tambahkan naskah melalui tombol Tambahkan JSON.\n- JSON tambahan disimpan secara lokal di perangkat (localStorage), tidak dikirim ke server.\n- Format array bait (`id`, `title`, `inggris`, `indo`, `description`) dan format buku `{ title, chapters }` didukung.\n- Teks Inggris dan keterangan disembunyikan secara default. Ketuk tombol kecil `EN` atau `CATATAN` untuk menampilkannya.\n- File bawaan berada di `src/data/bab1-sub1.json`.\n
