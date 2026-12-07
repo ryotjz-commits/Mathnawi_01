@@ -101,32 +101,64 @@ export function initReader(app, toast) {
       }
 
       if (verse.inggris) {
-        const englishLabel = document.createElement('span');
-        englishLabel.className = 'verse-language verse-language-secondary';
-        englishLabel.textContent = 'ENGLISH';
-
-        const english = document.createElement('p');
-        english.className = 'verse-text verse-english';
-        english.textContent = verse.inggris;
-        content.append(englishLabel, english);
+        const wrap = document.createElement('div');
+        wrap.className = 'optional-section';
+        const toggle = document.createElement('button');
+        toggle.className = 'detail-toggle';
+        toggle.type = 'button';
+        toggle.textContent = 'EN';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Tampilkan teks bahasa Inggris');
+        const panel = document.createElement('div');
+        panel.className = 'optional-content';
+        panel.hidden = true;
+        const lang = document.createElement('span');
+        lang.className = 'verse-language verse-language-secondary';
+        lang.textContent = 'ENGLISH';
+        const text = document.createElement('p');
+        text.className = 'verse-text verse-english';
+        text.textContent = verse.inggris;
+        panel.append(lang, text);
+        toggle.addEventListener('click', () => {
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          toggle.textContent = expanded ? 'EN' : 'EN −';
+          toggle.setAttribute('aria-label', expanded ? 'Tampilkan teks bahasa Inggris' : 'Sembunyikan teks bahasa Inggris');
+          panel.hidden = expanded;
+        });
+        wrap.append(toggle, panel);
+        content.append(wrap);
       }
 
       if (verse.description) {
-        const descriptionWrap = document.createElement('div');
-        descriptionWrap.className = 'verse-description';
-
-        const descriptionLabel = document.createElement('span');
-        descriptionLabel.className = 'verse-language verse-language-secondary';
-        descriptionLabel.textContent = 'PENJELASAN';
-
+        const wrap = document.createElement('div');
+        wrap.className = 'optional-section note-section';
+        const toggle = document.createElement('button');
+        toggle.className = 'detail-toggle';
+        toggle.type = 'button';
+        toggle.textContent = 'CATATAN';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Tampilkan catatan dan keterangan');
+        const panel = document.createElement('div');
+        panel.className = 'optional-content verse-description';
+        panel.hidden = true;
+        const lang = document.createElement('span');
+        lang.className = 'verse-language verse-language-secondary';
+        lang.textContent = 'KETERANGAN';
         const description = document.createElement('div');
         description.className = 'description-text';
         appendSafeDescription(description, verse.description);
-
-        descriptionWrap.append(descriptionLabel, description);
-        content.append(descriptionWrap);
+        panel.append(lang, description);
+        toggle.addEventListener('click', () => {
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          toggle.textContent = expanded ? 'CATATAN' : 'CATATAN −';
+          toggle.setAttribute('aria-label', expanded ? 'Tampilkan catatan dan keterangan' : 'Sembunyikan catatan dan keterangan');
+          panel.hidden = expanded;
+        });
+        wrap.append(toggle, panel);
+        content.append(wrap);
       }
-
       block.append(number, content);
       container.append(block);
     });
