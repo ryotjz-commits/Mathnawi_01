@@ -3,7 +3,7 @@
 Fondasi aplikasi pembaca Matsnawi berbasis Vite + Vanilla JavaScript + Capacitor Android.
 
 ## Yang tersedia
-- Reader teks berbasis JSON (contoh data ada di `src/data/book.json`)
+- Reader teks berbasis JSON sesuai format `id`, `title`, `inggris`, `indo`, dan `description` (`src/data/bab1-sub1.json`)
 - Membuka file EPUB lokal dengan epub.js
 - Navigasi bab, ukuran teks, tema terang/gelap
 - Menyimpan progres dan bookmark di localStorage
@@ -29,7 +29,7 @@ npm run dev
 Workflow menghasilkan **APK debug untuk pengujian**, belum APK release yang ditandatangani untuk distribusi publik.
 
 ## Format data JSON
-Setiap buku memiliki `title`, `author`, dan array `chapters`. Setiap chapter memiliki `title`, `intro`, dan array `verses`. Setiap bait memiliki `number` dan `text`.
+Format JSON utama berupa array objek bait. Setiap objek dapat memiliki `id`, `title`, `inggris`, `indo`, dan `description`. `description` mendukung format HTML sederhana seperti `<b>`, `<i>`, `<u>`, dan `<br>`. Reader juga tetap menerima format lama berbentuk `{ title, author, chapters }`.
 
 ## Catatan EPUB
 EPUB dibuka dari penyimpanan perangkat dan dirender di dalam aplikasi. EPUB tidak otomatis dikonversi menjadi bait JSON. Untuk versi awal, EPUB dibaca sebagai dokumen dengan alur baca sendiri.
