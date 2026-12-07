@@ -164,3 +164,50 @@ button { color: inherit; font: inherit; cursor: pointer; }
 .search-result-meta { color: var(--accent); font-size: 10px; font-weight: 700; }
 .search-result-text { color: var(--ink); font: 13px/1.6 Literata, Georgia, serif; }
 @media (min-width: 850px) { .sidebar { overflow: auto; } }
+
+/* Detail bait: Inggris dan catatan tersembunyi secara default */
+.brand-button { border:0; padding:0; background:transparent; text-align:left; display:grid; gap:2px; }
+.optional-section { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px; margin-top:13px; }
+.detail-toggle {
+  flex:0 0 auto; border:1px solid var(--line); background:transparent; color:var(--muted);
+  border-radius:20px; padding:5px 9px; font:600 9px/1.2 Inter,system-ui,sans-serif;
+  letter-spacing:.08em; min-height:25px;
+}
+.detail-toggle[aria-expanded="true"] {
+  color:var(--accent); border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 9%,transparent);
+}
+.optional-content { flex:1 1 100%; min-width:0; padding-left:1px; }
+.optional-content[hidden] { display:none; }
+.optional-content .verse-language { margin-top:8px; }
+.optional-content .verse-english { padding:0 2px 4px; }
+.note-section { margin-top:8px; }
+.note-section .verse-description { margin-top:2px; }
+
+/* Rak buku */
+.library-panel { position:fixed; z-index:40; inset:0; display:grid; place-items:center; padding:18px; background:#0009; }
+.library-panel[hidden] { display:none; }
+.library-card {
+  width:min(100%,620px); max-height:min(84dvh,760px); overflow:auto; padding:22px;
+  border:1px solid var(--line); border-radius:18px; background:var(--surface); box-shadow:0 22px 80px #0004;
+}
+.library-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.library-head h2 { margin:7px 0 0; font:600 24px/1.25 Literata,Georgia,serif; }
+.library-intro,.library-footnote { color:var(--muted); font-size:11px; line-height:1.7; }
+.library-list { display:grid; gap:10px; margin:18px 0; }
+.library-book { border:1px solid var(--line); border-radius:12px; padding:15px; background:var(--paper); }
+.library-book h3 { margin:0; font:600 16px/1.4 Literata,Georgia,serif; }
+.library-book p { margin:5px 0 12px; color:var(--muted); font-size:10px; }
+.library-actions { display:flex; gap:8px; align-items:center; }
+.library-open,.library-remove {
+  border:1px solid var(--line); border-radius:8px; padding:8px 12px;
+  background:var(--surface); color:var(--accent); font-size:11px;
+}
+.library-remove { color:var(--muted); }
+.library-import { display:block; cursor:pointer; }
+.library-footnote { margin-bottom:0; }
+@media (max-width:480px) {
+  .library-card { padding:17px; }
+  .library-head h2 { font-size:21px; }
+  .detail-toggle { padding:5px 8px; }
+}

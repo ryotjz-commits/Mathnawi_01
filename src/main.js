@@ -6,6 +6,7 @@ import { initTypography } from './modules/typography.js';
 import { initBookmark } from './modules/bookmark.js';
 import { initEpub } from './modules/epub.js';
 import { initSearch } from './modules/search.js';
+import { initLibrary } from './modules/library.js';
 
 const app = {
   chapters: [],
@@ -30,3 +31,4 @@ initTypography(toast);
 initBookmark(app, toast);
 initEpub(app, toast);
 initSearch(app);
+initLibrary(app, toast);
