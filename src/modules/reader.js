@@ -1,5 +1,9 @@
 import sample from '../data/bab1-sub1.json';
 
+const PROGRESS_KEY = 'matsnawi-reading-progress-v2';
+const LEGACY_PROGRESS_KEY = 'matsnawi-progress';
+const DEFAULT_PROGRESS_ID = 'section:book-1:bab1-sub1';
+
 const ALLOWED_DESCRIPTION_TAGS = new Set([
   'B', 'STRONG', 'I', 'EM', 'U', 'BR', 'SUB', 'SUP'
 ]);
@@ -53,12 +57,27 @@ function normalizeBook(data) {
   return null;
 }
 
+function readProgressStore() {
+  try {
+    const value = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
+  }
+}
+
+function getTotalVerses(chapters) {
+  return chapters.reduce((total, chapter) => total + (chapter.verses || []).length, 0);
+}
+
 export function initReader(app, toast) {
   const title = document.querySelector('#chapterTitle');
   const intro = document.querySelector('#chapterIntro');
   const container = document.querySelector('#verseContainer');
   const label = document.querySelector('#progressLabel');
   const bookLabel = document.querySelector('#bookLabel');
+  const progressFill = document.querySelector('#readingProgressFill');
+  const progressText = document.querySelector('#readingProgressText');
 
   function render() {
     const chapter = app.chapters[app.chapterIndex];
@@ -166,19 +185,71 @@ export function initReader(app, toast) {
     const currentVerse = verses[app.verseIndex];
     const currentNumber = currentVerse?.id ?? currentVerse?.number ?? app.verseIndex + 1;
     label.textContent = `Bab ${app.chapterIndex + 1} · Bait ${currentNumber}`;
-
     document.querySelectorAll('.chapter-item').forEach((item, index) => {
       item.classList.toggle('active', index === app.chapterIndex);
     });
 
-    localStorage.setItem('matsnawi-progress', JSON.stringify({
+    const totalVerses = getTotalVerses(app.chapters);
+    const completedVerses = app.chapters
+      .slice(0, app.chapterIndex)
+      .reduce((total, item) => total + (item.verses || []).length, 0)
+      + app.verseIndex + 1;
+    const percent = totalVerses ? Math.round(Math.min(completedVerses, totalVerses) / totalVerses * 100) : 0;
+    progressFill.style.width = `${percent}%`;
+    progressText.textContent = `${Math.min(completedVerses, totalVerses)} dari ${totalVerses} bait · ${percent}%`;
+    const store = readProgressStore();
+    store[app.progressId || DEFAULT_PROGRESS_ID] = {
       chapterIndex: app.chapterIndex,
-      verseIndex: app.verseIndex
-    }));
+      verseIndex: app.verseIndex,
+      totalVerses,
+      completedVerses: Math.min(completedVerses, totalVerses),
+      lastVerseId: currentNumber,
+      updatedAt: new Date().toISOString()
+    };
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(store));
     document.dispatchEvent(new CustomEvent('reader:rendered'));
+    document.dispatchEvent(new CustomEvent('reader:progress-updated', {
+      detail: {
+        progressId: app.progressId || DEFAULT_PROGRESS_ID,
+        bookTitle: app.bookTitle || 'Matsnawi',
+        sectionTitle: app.sectionTitle || chapter.title || 'Bacaan',
+        chapterTitle: chapter.title || `Bab ${app.chapterIndex + 1}`,
+        lastVerseId: currentNumber,
+        completedVerses: Math.min(completedVerses, totalVerses),
+        totalVerses,
+        updatedAt: new Date().toISOString()
+      }
+    }));
   }
 
-  function load(data) {
+  function restorePosition(progressId, chapters) {
+    const store = readProgressStore();
+    let saved = store[progressId];
+
+    // Migrasi satu kali dari penyimpanan lama agar posisi baca awal tidak hilang.
+    if (!saved && progressId === DEFAULT_PROGRESS_ID) {
+      try {
+        const legacy = JSON.parse(localStorage.getItem(LEGACY_PROGRESS_KEY) || 'null');
+        if (legacy) {
+          saved = legacy;
+          store[progressId] = {
+            chapterIndex: legacy.chapterIndex || 0,
+            verseIndex: legacy.verseIndex || 0,
+            totalVerses: getTotalVerses(chapters),
+            completedVerses: 0,
+            updatedAt: new Date().toISOString()
+          };
+          localStorage.setItem(PROGRESS_KEY, JSON.stringify(store));
+        }
+      } catch { /* Abaikan data lama yang rusak. */ }
+    }
+
+    app.chapterIndex = Math.min(Math.max(0, saved?.chapterIndex || 0), chapters.length - 1);
+    const verses = chapters[app.chapterIndex]?.verses || [];
+    app.verseIndex = Math.min(Math.max(0, saved?.verseIndex || 0), Math.max(0, verses.length - 1));
+  }
+
+  function load(data, options = {}) {
     const normalized = normalizeBook(data);
 
     if (!normalized || !normalized.chapters.length) {
@@ -187,28 +258,32 @@ export function initReader(app, toast) {
     }
 
     app.chapters = normalized.chapters;
-    app.bookTitle = normalized.title || 'Matsnawi';
-    app.chapterIndex = 0;
-    app.verseIndex = 0;
+    app.bookTitle = options.bookTitle || normalized.title || 'Matsnawi';
+    app.sectionTitle = options.sectionTitle || normalized.chapters[0]?.title || 'Bacaan';
+    app.progressId = options.progressId || DEFAULT_PROGRESS_ID;
+    app.progressMeta = options.progressMeta || app.progressMeta || null;
+    restorePosition(app.progressId, app.chapters);
     render();
+    if (app.verseIndex > 0) {
+      requestAnimationFrame(() => document.querySelector(`#verse-${app.verseIndex}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
     document.dispatchEvent(new CustomEvent('reader:book-loaded'));
-    toast('JSON Matsnawi berhasil dimuat.');
+    toast(options.toastMessage || 'JSON Matsnawi berhasil dimuat.');
   }
 
-  const saved = JSON.parse(localStorage.getItem('matsnawi-progress') || 'null');
   const normalizedSample = normalizeBook(sample);
-
+  app.progressId = DEFAULT_PROGRESS_ID;
+  app.progressMeta = { kind: 'bundled', bookId: 'book-1', sectionId: 'bab1-sub1', file: 'bab1-sub1.json' };
   app.chapters = normalizedSample.chapters;
   app.bookTitle = normalizedSample.title;
-  if (saved) {
-    app.chapterIndex = Math.min(saved.chapterIndex || 0, app.chapters.length - 1);
-    const verses = app.chapters[app.chapterIndex]?.verses || [];
-    app.verseIndex = Math.min(saved.verseIndex || 0, Math.max(0, verses.length - 1));
-  }
+  app.sectionTitle = normalizedSample.chapters[0]?.title || 'Suling Bambu';
+  restorePosition(app.progressId, app.chapters);
   render();
+  if (app.verseIndex > 0) {
+    requestAnimationFrame(() => document.querySelector(`#verse-${app.verseIndex}`)?.scrollIntoView({ behavior: 'auto', block: 'start' }));
+  }
 
-  document.querySelector('#loadSample').addEventListener('click', () => load(sample));
-
+  app.loadBook = load;
   document.querySelector('#previousButton').addEventListener('click', () => {
     if (app.verseIndex > 0) {
       app.verseIndex--;
@@ -230,6 +305,40 @@ export function initReader(app, toast) {
     }
     render();
     document.querySelector(`#verse-${app.verseIndex}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  const jumpToggle = document.querySelector('#jumpToggle');
+  const jumpForm = document.querySelector('#jumpForm');
+  const jumpInput = document.querySelector('#jumpVerseInput');
+  jumpToggle.addEventListener('click', () => {
+    const opening = jumpForm.hidden;
+    jumpForm.hidden = !opening;
+    jumpToggle.setAttribute('aria-expanded', String(opening));
+    jumpToggle.textContent = opening ? 'Tutup lompat ×' : 'Lompat ke bait⌄';
+    if (opening) jumpInput.focus();
+  });
+
+  jumpForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const requested = Number(jumpInput.value);
+    const verses = app.chapters[app.chapterIndex]?.verses || [];
+    if (!Number.isInteger(requested) || requested < 1) {
+      toast('Masukkan nomor bait yang benar.');
+      return;
+    }
+    let target = verses.findIndex((verse, index) => Number(verse.id ?? verse.number ?? index + 1) === requested);
+    if (target < 0 && requested <= verses.length) target = requested - 1;
+    if (target < 0) {
+      toast(`Bait ${requested} tidak ditemukan di subbab ini.`);
+      return;
+    }
+    app.verseIndex = target;
+    render();
+    document.querySelector(`#verse-${target}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    jumpForm.hidden = true;
+    jumpToggle.setAttribute('aria-expanded', 'false');
+    jumpToggle.textContent = 'Lompat ke bait⌄';
+    jumpInput.value = '';
   });
 
   app.render = render;
