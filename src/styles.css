@@ -532,3 +532,37 @@ body.focus-mode .verse.is-current { border-left:0; background:transparent; }
 @media (max-width: 380px) {
   .sidebar-tab { font-size: 9px; padding-inline: 3px; }
 }
+
+/* Upgrade 11.4 — satu baris aksi bait yang rapi dan responsif. */
+.verse-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+}
+.verse-action-bar .detail-toggle,
+.verse-action-bar .verse-tool-button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 18px;
+  padding: 7px 11px;
+  font: 500 11px/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.verse-action-bar .detail-toggle { font-weight: 700; font-size: 10px; letter-spacing: .06em; }
+.verse-action-bar .verse-tool-button.is-saved { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.verse-detail-panels { display: grid; gap: 8px; margin-top: 10px; }
+.verse-detail-panels .optional-content { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--surface) 72%, var(--paper)); }
+.verse-detail-panels .optional-content[hidden] { display: none; }
+.verse-detail-panels .verse-description { margin-top: 0; }
+.verse-detail-panels .verse-language { margin-top: 0; }
+.personal-note-editor { margin-top: 10px; }
+@media (max-width: 480px) {
+  .verse-action-bar { gap: 6px; margin-top: 14px; }
+  .verse-action-bar .detail-toggle,
+  .verse-action-bar .verse-tool-button { min-height: 32px; padding: 6px 9px; font-size: 10px; }
+}
