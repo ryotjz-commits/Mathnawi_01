@@ -3,6 +3,7 @@ import sample from '../data/bab1-sub1.json';
 const PROGRESS_KEY = 'matsnawi-reading-progress-v2';
 const LEGACY_PROGRESS_KEY = 'matsnawi-progress';
 const DEFAULT_PROGRESS_ID = 'section:book-1:bab1-sub1';
+const LAST_SESSION_KEY = 'matsnawi-last-session-v1';
 
 const ALLOWED_DESCRIPTION_TAGS = new Set([
   'B', 'STRONG', 'I', 'EM', 'U', 'BR', 'SUB', 'SUP'
@@ -71,6 +72,9 @@ function getTotalVerses(chapters) {
 }
 
 export function initReader(app, toast) {
+  try { app.savedLastSession = JSON.parse(localStorage.getItem(LAST_SESSION_KEY) || 'null'); }
+  catch { app.savedLastSession = null; }
+
   const title = document.querySelector('#chapterTitle');
   const intro = document.querySelector('#chapterIntro');
   const container = document.querySelector('#verseContainer');
@@ -78,6 +82,28 @@ export function initReader(app, toast) {
   const bookLabel = document.querySelector('#bookLabel');
   const progressFill = document.querySelector('#readingProgressFill');
   const progressText = document.querySelector('#readingProgressText');
+  let scrollSaveTimer = null;
+
+  function saveLastSession() {
+    const meta = app.progressMeta || {};
+    const session = {
+      progressId: app.progressId || DEFAULT_PROGRESS_ID,
+      progressMeta: meta,
+      bookTitle: app.bookTitle || 'Matsnawi',
+      sectionTitle: app.sectionTitle || 'Bacaan',
+      chapterIndex: app.chapterIndex || 0,
+      verseIndex: app.verseIndex || 0,
+      scrollY: Math.max(0, Math.round(window.scrollY || document.documentElement.scrollTop || 0)),
+      savedAt: new Date().toISOString()
+    };
+    try { localStorage.setItem(LAST_SESSION_KEY, JSON.stringify(session)); } catch { /* Penyimpanan lokal bisa penuh. */ }
+  }
+
+  window.addEventListener('scroll', () => {
+    window.clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = window.setTimeout(saveLastSession, 260);
+  }, { passive: true });
+  window.addEventListener('pagehide', saveLastSession);
 
   function render() {
     const chapter = app.chapters[app.chapterIndex];
@@ -207,6 +233,7 @@ export function initReader(app, toast) {
       updatedAt: new Date().toISOString()
     };
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(store));
+    saveLastSession();
     document.dispatchEvent(new CustomEvent('reader:rendered'));
     document.dispatchEvent(new CustomEvent('reader:progress-updated', {
       detail: {
@@ -264,7 +291,9 @@ export function initReader(app, toast) {
     app.progressMeta = options.progressMeta || app.progressMeta || null;
     restorePosition(app.progressId, app.chapters);
     render();
-    if (app.verseIndex > 0) {
+    if (Number.isFinite(options.restoreScrollY) && options.restoreScrollY > 0) {
+      requestAnimationFrame(() => window.scrollTo({ top: options.restoreScrollY, behavior: 'auto' }));
+    } else if (app.verseIndex > 0) {
       requestAnimationFrame(() => document.querySelector(`#verse-${app.verseIndex}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
     document.dispatchEvent(new CustomEvent('reader:book-loaded'));

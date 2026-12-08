@@ -3,6 +3,7 @@ import manifest from '../data/library.json';
 const STORAGE_KEY = 'matsnawi-library-v1';
 const PROGRESS_KEY = 'matsnawi-reading-progress-v2';
 const HISTORY_KEY = 'matsnawi-reading-history-v1';
+const LAST_SESSION_KEY = 'matsnawi-last-session-v1';
 const HISTORY_LIMIT = 8;
 const bundledJson = import.meta.glob('../data/**/*.json', { eager: true, import: 'default' });
 
@@ -144,10 +145,11 @@ export function initLibrary(app, toast) {
       sectionTitle: title || normalized.chapters[0]?.title || 'Bacaan',
       progressId,
       progressMeta: options.progressMeta || null,
+      restoreScrollY: options.restoreScrollY,
       toastMessage: `“${title || bookTitle}” dibuka.`
     });
     close();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!Number.isFinite(options.restoreScrollY)) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function resolveHistoryEntry(entry) {
@@ -162,6 +164,30 @@ export function initLibrary(app, toast) {
       const data = getBundledFile(section?.file || entry.file);
       return data ? { data, title: section?.title || entry.sectionTitle, bookTitle: book?.title || entry.bookTitle,
         progressId: entry.progressId, progressMeta: { kind: 'bundled', bookId: entry.bookId, sectionId: entry.sectionId, file: section?.file || entry.file } } : null;
+    }
+    return null;
+  }
+
+  function resolveLastSession(session) {
+    if (!session?.progressId) return null;
+    const meta = session.progressMeta || {};
+    if (meta.kind === 'imported') {
+      const imported = getImported().find((item) => item.id === meta.importedId);
+      return imported ? {
+        data: imported.data, title: imported.title, bookTitle: imported.title,
+        progressId: session.progressId, progressMeta: meta
+      } : null;
+    }
+    if (meta.kind === 'bundled') {
+      const book = (manifest.books || []).find((item) => item.id === meta.bookId);
+      const section = book?.sections?.find((item) => item.id === meta.sectionId);
+      const data = getBundledFile(section?.file || meta.file);
+      return data ? {
+        data, title: section?.title || session.sectionTitle,
+        bookTitle: book?.title || session.bookTitle,
+        progressId: session.progressId,
+        progressMeta: { kind: 'bundled', bookId: meta.bookId, sectionId: meta.sectionId, file: section?.file || meta.file }
+      } : null;
     }
     return null;
   }
@@ -389,4 +415,14 @@ export function initLibrary(app, toast) {
   });
 
   draw();
+
+  // Pulihkan bacaan terakhir setelah modul pembaca dan daftar isi siap.
+  const lastSession = app.savedLastSession;
+  const lastReading = resolveLastSession(lastSession);
+  if (lastReading) {
+    openData(lastReading.data, lastReading.title, lastReading.bookTitle, lastReading.progressId, {
+      progressMeta: lastReading.progressMeta,
+      restoreScrollY: Number.isFinite(lastSession.scrollY) ? lastSession.scrollY : 0
+    });
+  }
 }
