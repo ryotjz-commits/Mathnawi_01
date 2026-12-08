@@ -23,16 +23,22 @@
     <main class="reader-layout">
       <aside class="sidebar" id="sidebar" aria-label="Daftar isi">
         <div class="sidebar-head">
-          <span class="eyebrow">DAFTAR ISI</span>
-          <button class="icon-button small" id="closeMenu" aria-label="Tutup daftar isi">×</button>
+          <span class="eyebrow">PERPUSTAKAAN PRIBADI</span>
+          <button class="icon-button small" id="closeMenu" aria-label="Tutup panel">×</button>
+        </div>
+        <div class="sidebar-tabs" role="tablist" aria-label="Navigasi perpustakaan">
+          <button class="sidebar-tab is-active" id="tocTab" type="button" role="tab" aria-selected="true" aria-controls="tocPanel">Daftar Isi</button>
+          <button class="sidebar-tab" id="savedTab" type="button" role="tab" aria-selected="false" aria-controls="savedPanel">Tersimpan & Catatan</button>
         </div>
         <div class="sidebar-content" id="sidebarContent">
-          <div class="sidebar-tree-heading">BAB · SUBBAB · BAIT</div>
-          <div id="chapterList" class="chapter-list"></div>
-          <div class="sidebar-saved-section">
-            <div class="sidebar-section-title">TERSIMPAN & CATATAN PRIBADI</div>
+          <section class="sidebar-tab-panel" id="tocPanel" role="tabpanel" aria-labelledby="tocTab">
+            <div class="sidebar-tree-heading">BAB · SUBBAB · BAIT</div>
+            <div id="chapterList" class="chapter-list"></div>
+          </section>
+          <section class="sidebar-tab-panel" id="savedPanel" role="tabpanel" aria-labelledby="savedTab" hidden>
+            <div class="sidebar-tree-heading">BAIT TERSIMPAN · CATATAN PRIBADI</div>
             <div id="bookmarkList" class="bookmark-list"><p class="empty-state">Belum ada bait tersimpan.</p></div>
-          </div>
+          </section>
         </div>
         <div class="sidebar-tools">
           <label class="file-button">
