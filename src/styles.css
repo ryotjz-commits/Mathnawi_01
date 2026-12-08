@@ -509,3 +509,26 @@ body.focus-mode .verse.is-current { border-left:0; background:transparent; }
   .sidebar-tools { gap: 4px; padding-top: 8px; }
   .file-button { padding: 9px; }
 }
+
+
+/* Upgrade 11.3 — tab terpisah untuk Daftar Isi dan item pribadi. */
+.sidebar-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px; flex: 0 0 auto;
+  padding: 4px; margin: 0 0 12px; border: 1px solid var(--line);
+  border-radius: 11px; background: var(--paper);
+}
+.sidebar-tab {
+  min-width: 0; min-height: 38px; padding: 8px 6px; border: 0;
+  border-radius: 8px; background: transparent; color: var(--muted);
+  font: 600 10px/1.35 Inter,system-ui,sans-serif; cursor: pointer;
+}
+.sidebar-tab.is-active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px #00000012; }
+.sidebar-tab-panel[hidden] { display: none !important; }
+.sidebar-tab-panel { min-width: 0; }
+.sidebar-tab-panel .sidebar-tree-heading { margin-top: 2px; }
+#savedPanel .bookmark-list { gap: 8px; }
+#savedPanel .bookmark-link { padding: 11px 9px; font-size: 12px; background: var(--paper); }
+#savedPanel .bookmark-note-preview { margin: -5px 8px 8px 12px; }
+@media (max-width: 380px) {
+  .sidebar-tab { font-size: 9px; padding-inline: 3px; }
+}
