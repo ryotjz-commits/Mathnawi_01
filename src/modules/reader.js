@@ -145,9 +145,12 @@ export function initReader(app, toast) {
         content.append(indoLabel, indo);
       }
 
+      const actions = document.createElement('div');
+      actions.className = 'verse-action-bar';
+      const detailPanels = document.createElement('div');
+      detailPanels.className = 'verse-detail-panels';
+
       if (verse.inggris) {
-        const wrap = document.createElement('div');
-        wrap.className = 'optional-section';
         const toggle = document.createElement('button');
         toggle.className = 'detail-toggle';
         toggle.type = 'button';
@@ -171,25 +174,23 @@ export function initReader(app, toast) {
           toggle.setAttribute('aria-label', expanded ? 'Tampilkan teks bahasa Inggris' : 'Sembunyikan teks bahasa Inggris');
           panel.hidden = expanded;
         });
-        wrap.append(toggle, panel);
-        content.append(wrap);
+        actions.append(toggle);
+        detailPanels.append(panel);
       }
 
       if (verse.description) {
-        const wrap = document.createElement('div');
-        wrap.className = 'optional-section note-section';
         const toggle = document.createElement('button');
         toggle.className = 'detail-toggle';
         toggle.type = 'button';
-        toggle.textContent = 'CATATAN';
+        toggle.textContent = 'TAFSIR';
         toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Tampilkan catatan dan keterangan');
+        toggle.setAttribute('aria-label', 'Tampilkan tafsir dan keterangan');
         const panel = document.createElement('div');
         panel.className = 'optional-content verse-description';
         panel.hidden = true;
         const lang = document.createElement('span');
         lang.className = 'verse-language verse-language-secondary';
-        lang.textContent = 'KETERANGAN';
+        lang.textContent = 'TAFSIR / KETERANGAN';
         const description = document.createElement('div');
         description.className = 'description-text';
         appendSafeDescription(description, verse.description);
@@ -197,15 +198,14 @@ export function initReader(app, toast) {
         toggle.addEventListener('click', () => {
           const expanded = toggle.getAttribute('aria-expanded') === 'true';
           toggle.setAttribute('aria-expanded', String(!expanded));
-          toggle.textContent = expanded ? 'CATATAN' : 'CATATAN −';
-          toggle.setAttribute('aria-label', expanded ? 'Tampilkan catatan dan keterangan' : 'Sembunyikan catatan dan keterangan');
+          toggle.textContent = expanded ? 'TAFSIR' : 'TAFSIR −';
+          toggle.setAttribute('aria-label', expanded ? 'Tampilkan tafsir dan keterangan' : 'Sembunyikan tafsir dan keterangan');
           panel.hidden = expanded;
         });
-        wrap.append(toggle, panel);
-        content.append(wrap);
+        actions.append(toggle);
+        detailPanels.append(panel);
       }
-      const actions = document.createElement('div');
-      actions.className = 'verse-personal-tools';
+
       const markButton = document.createElement('button');
       markButton.type = 'button';
       markButton.className = 'verse-tool-button verse-bookmark-toggle';
@@ -218,6 +218,8 @@ export function initReader(app, toast) {
       noteButton.dataset.action = 'toggle-note';
       noteButton.dataset.verseIndex = String(index);
       noteButton.textContent = '✎ Catatan pribadi';
+      actions.append(markButton, noteButton);
+
       const noteEditor = document.createElement('div');
       noteEditor.className = 'personal-note-editor';
       noteEditor.hidden = true;
@@ -233,8 +235,10 @@ export function initReader(app, toast) {
       noteSave.dataset.verseIndex = String(index);
       noteSave.textContent = 'Simpan catatan';
       noteEditor.append(noteInput, noteSave);
-      actions.append(markButton, noteButton);
-      content.append(actions, noteEditor);
+
+      content.append(actions);
+      if (detailPanels.childElementCount) content.append(detailPanels);
+      content.append(noteEditor);
       block.append(number, content);
       container.append(block);
     });
