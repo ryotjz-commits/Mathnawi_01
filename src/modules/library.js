@@ -137,6 +137,50 @@ export function initLibrary(app, toast) {
   nextSectionButton.addEventListener('click', () => navigateSection(1));
   document.addEventListener('reader:book-loaded', updateSectionNavigation);
 
+  // Buka subbab yang dirujuk bookmark/catatan, lalu lompat ke bait tersimpan.
+  document.addEventListener('reader:open-saved-verse', (event) => {
+    const saved = event.detail || {};
+    const meta = saved.progressMeta || {};
+    let resolved = null;
+
+    if (meta.kind === 'bundled' || (!meta.kind && String(saved.progressId || '').startsWith('section:'))) {
+      const parts = String(saved.progressId || '').split(':');
+      const bookId = meta.bookId || parts[1];
+      const sectionId = meta.sectionId || parts.slice(2).join(':');
+      const book = (manifest.books || []).find((item) => item.id === bookId);
+      const section = book?.sections?.find((item) => item.id === sectionId);
+      const file = section?.file || meta.file;
+      const data = getBundledFile(file);
+      if (data) resolved = {
+        data, title: section?.title || saved.sectionTitle,
+        bookTitle: book?.title || saved.bookTitle || manifest.title,
+        progressId: saved.progressId || `section:${bookId}:${sectionId}`,
+        progressMeta: { kind: 'bundled', bookId, sectionId, file }
+      };
+    } else if (meta.kind === 'imported' || String(saved.progressId || '').startsWith('imported:')) {
+      const importedId = meta.importedId || String(saved.progressId).slice('imported:'.length);
+      const imported = getImported().find((entry) => entry.id === importedId);
+      if (imported) resolved = {
+        data: imported.data, title: imported.title,
+        bookTitle: imported.title || saved.bookTitle || manifest.title,
+        progressId: saved.progressId,
+        progressMeta: { kind: 'imported', importedId: imported.id }
+      };
+    }
+
+    if (!resolved) {
+      toast('Subbab asal tidak ditemukan. Pastikan koleksi atau naskah lokal masih tersedia.');
+      return;
+    }
+
+    openData(resolved.data, resolved.title, resolved.bookTitle, resolved.progressId, {
+      progressMeta: resolved.progressMeta,
+      targetChapterIndex: saved.chapterIndex,
+      targetVerseIndex: saved.verseIndex,
+      toastMessage: `Membuka ${resolved.title} · Bait ${saved.verseIndex + 1}`
+    });
+  });
+
   function openData(data, title, bookTitle = 'Matsnawi', progressId = 'imported:unknown', options = {}) {
     const normalized = normalize(data, title);
     if (!normalized?.chapters?.length) { toast('Format JSON tidak dikenali atau tidak memiliki bait.'); return; }
@@ -146,10 +190,17 @@ export function initLibrary(app, toast) {
       progressId,
       progressMeta: options.progressMeta || null,
       restoreScrollY: options.restoreScrollY,
-      toastMessage: `“${title || bookTitle}” dibuka.`
+      toastMessage: options.toastMessage || `“${title || bookTitle}” dibuka.`
     });
     close();
-    if (!Number.isFinite(options.restoreScrollY)) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (Number.isInteger(options.targetVerseIndex)) {
+      const chapterIndex = Math.min(Math.max(0, Number(options.targetChapterIndex) || 0), app.chapters.length - 1);
+      const verses = app.chapters[chapterIndex]?.verses || [];
+      app.chapterIndex = chapterIndex;
+      app.verseIndex = Math.min(Math.max(0, options.targetVerseIndex), Math.max(0, verses.length - 1));
+      app.render();
+      requestAnimationFrame(() => document.querySelector(`#verse-${app.verseIndex}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    } else if (!Number.isFinite(options.restoreScrollY)) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function resolveHistoryEntry(entry) {
