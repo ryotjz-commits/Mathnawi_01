@@ -4,6 +4,27 @@ export function initBookmark(app, toast) {
   const list = document.querySelector('#bookmarkList');
   const topButton = document.querySelector('#bookmarkButton');
 
+  // Tab Daftar Isi dan Tersimpan & Catatan dipisahkan agar sidebar lebih ringkas.
+  const tabs = [
+    { button: document.querySelector('#tocTab'), panel: document.querySelector('#tocPanel'), id: 'toc' },
+    { button: document.querySelector('#savedTab'), panel: document.querySelector('#savedPanel'), id: 'saved' }
+  ];
+  function activateSidebarTab(id, persist = true) {
+    tabs.forEach((tab) => {
+      const active = tab.id === id;
+      tab.button?.classList.toggle('is-active', active);
+      tab.button?.setAttribute('aria-selected', String(active));
+      if (tab.panel) tab.panel.hidden = !active;
+    });
+    if (persist) {
+      try { localStorage.setItem('matsnawi-sidebar-tab-v1', id); } catch { /* Preferensi tab opsional. */ }
+    }
+  }
+  tabs.forEach((tab) => tab.button?.addEventListener('click', () => activateSidebarTab(tab.id)));
+  let initialTab = 'toc';
+  try { if (localStorage.getItem('matsnawi-sidebar-tab-v1') === 'saved') initialTab = 'saved'; } catch { /* Gunakan tab default. */ }
+  activateSidebarTab(initialTab, false);
+
   function read() {
     try {
       const value = JSON.parse(localStorage.getItem(KEY) || '[]');
