@@ -5,13 +5,95 @@
     {
       "id": "book-1",
       "title": "Bab 1 — Suling Bambu",
-      "description": "Pembukaan kisah tentang nyanyian seruling.",
+      "description": "Contoh susunan koleksi; sesuaikan dengan edisi/naskah yang digunakan.",
       "sections": [
         {
           "id": "bab1-sub1",
           "title": "Subbab 1 — Suling Bambu",
           "file": "bab1-sub1.json",
-          "description": "Bait 1–34"
+          "description": "Bait asli yang sudah tersedia · Bait 1–34"
+        },
+        {
+          "id": "bab1-sub2",
+          "title": "Subbab 2 — Contoh Struktur",
+          "file": "bab1-sub2-sample.json",
+          "description": "Data contoh untuk menguji navigasi"
+        }
+      ]
+    },
+    {
+      "id": "book-2",
+      "title": "Bab 2 — Contoh Bab Kedua",
+      "description": "Contoh susunan koleksi; sesuaikan dengan edisi/naskah yang digunakan.",
+      "sections": [
+        {
+          "id": "bab2-sub1",
+          "title": "Subbab 1 — Pembukaan",
+          "file": "bab2-sub1-sample.json",
+          "description": "Data contoh · ganti dengan naskah asli"
+        },
+        {
+          "id": "bab2-sub2",
+          "title": "Subbab 2 — Lanjutan",
+          "file": "bab2-sub2-sample.json",
+          "description": "Data contoh · ganti dengan naskah asli"
+        }
+      ]
+    },
+    {
+      "id": "book-3",
+      "title": "Bab 3 — Contoh Bab Ketiga",
+      "description": "Contoh susunan koleksi; sesuaikan dengan edisi/naskah yang digunakan.",
+      "sections": [
+        {
+          "id": "bab3-sub1",
+          "title": "Subbab 1 — Pembukaan",
+          "file": "bab3-sub1-sample.json",
+          "description": "Data contoh · ganti dengan naskah asli"
+        },
+        {
+          "id": "bab3-sub2",
+          "title": "Subbab 2 — Lanjutan",
+          "file": "bab3-sub2-sample.json",
+          "description": "Data contoh · ganti dengan naskah asli"
+        }
+      ]
+    },
+    {
+      "id": "book-4",
+      "title": "Bab 4 — Contoh Bab Keempat",
+      "description": "Contoh susunan koleksi; sesuaikan dengan edisi/naskah yang digunakan.",
+      "sections": [
+        {
+          "id": "bab4-sub1",
+          "title": "Subbab 1 — Pembukaan",
+          "file": "bab4-sub1-sample.json",
+          "description": "Data contoh · ganti dengan naskah asli"
+        },
+        {
+          "id": "bab4-sub2",
+          "title": "Subbab 2 — Lanjutan",
+          "file": "bab4-sub2-sample.json",
+          "description": "Data contoh · ganti dengan naskah asli"
+        }
+      ]
+    },
+    {
+      "id": "book-5",
+      "title": "Bab 5 — Contoh Bab Kelima",
+      "description": "Contoh susunan koleksi; sesuaikan dengan edisi/naskah yang digunakan.",
+      "sections": [
+        {
+          "id": "bab5-sub1",
+          "title": "Subbab 1 — Pembukaan",
+          "file": "bab5-sub1-sample.json",
+          "description": "Data contoh · ganti dengan naskah asli"
+        },
+        {
+          "id": "bab5-sub2",
+          "title": "Subbab 2 — Lanjutan",
+          "file": "bab5-sub2-sample.json",
+          "description": "Data contoh · ganti dengan naskah asli"
         }
       ]
     }

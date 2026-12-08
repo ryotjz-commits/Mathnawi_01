@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Contoh Bab 1 Subbab 2",
+    "inggris": "[Sample English text — replace with the source text.]",
+    "indo": "[DATA CONTOH] Contoh bait untuk menguji perpindahan ke subbab berikutnya. Ini bukan terjemahan bait asli Matsnawi. Ganti teks ini dengan naskah yang sudah diverifikasi.",
+    "description": "<b>Catatan contoh:</b> Ini hanya data demonstrasi untuk menguji rak buku, navigasi, dan progres membaca. Bukan teks asli Rumi."
+  },
+  {
+    "id": 2,
+    "title": "",
+    "inggris": "[Sample English text — replace with the source text.]",
+    "indo": "[DATA CONTOH] Bait kedua untuk menguji perpindahan posisi dan penyimpanan progres.",
+    "description": "Keterangan contoh. Silakan ganti dengan catatan/keterangan yang sesuai dengan sumber."
+  }
+]
