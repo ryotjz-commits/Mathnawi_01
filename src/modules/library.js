@@ -80,9 +80,13 @@ export function initLibrary(app, toast) {
   const panel = document.querySelector('#libraryPanel');
   const list = document.querySelector('#libraryList');
   const input = document.querySelector('#jsonInput');
+  const filterInput = document.querySelector('#libraryFilter');
+  const previousSectionButton = document.querySelector('#previousSectionButton');
+  const nextSectionButton = document.querySelector('#nextSectionButton');
+  const sectionPositionLabel = document.querySelector('#sectionPositionLabel');
 
   const close = () => { panel.hidden = true; };
-  document.querySelector('#libraryButton').addEventListener('click', () => { draw(); panel.hidden = false; });
+  document.querySelector('#libraryButton').addEventListener('click', () => { filterInput.value = ''; draw(); panel.hidden = false; });
   document.querySelector('#closeLibrary').addEventListener('click', close);
   panel.addEventListener('click', (event) => { if (event.target === panel) close(); });
 
@@ -90,6 +94,47 @@ export function initLibrary(app, toast) {
     const normalized = String(filename || '').replace(/^\/+/, '');
     return bundledJson[`../data/${normalized}`];
   }
+
+  function getOrderedSections() {
+    return (manifest.books || []).flatMap((book) => (book.sections || []).map((section) => ({ book, section })));
+  }
+
+  function updateSectionNavigation() {
+    const meta = app.progressMeta;
+    const sections = getOrderedSections();
+    const currentIndex = meta?.kind === 'bundled'
+      ? sections.findIndex(({ book, section }) => book.id === meta.bookId && section.id === meta.sectionId)
+      : -1;
+    const current = currentIndex >= 0 ? sections[currentIndex] : null;
+    previousSectionButton.disabled = currentIndex <= 0;
+    nextSectionButton.disabled = currentIndex < 0 || currentIndex >= sections.length - 1;
+    sectionPositionLabel.textContent = current
+      ? `Subbab ${currentIndex + 1} / ${sections.length}`
+      : 'Naskah lokal';
+    previousSectionButton.title = currentIndex > 0 ? sections[currentIndex - 1].section.title : 'Tidak ada subbab sebelumnya';
+    nextSectionButton.title = currentIndex >= 0 && currentIndex < sections.length - 1
+      ? sections[currentIndex + 1].section.title : 'Tidak ada subbab berikutnya';
+  }
+
+  function navigateSection(direction) {
+    const meta = app.progressMeta;
+    if (meta?.kind !== 'bundled') return;
+    const sections = getOrderedSections();
+    const currentIndex = sections.findIndex(({ book, section }) => book.id === meta.bookId && section.id === meta.sectionId);
+    const target = sections[currentIndex + direction];
+    if (!target) return;
+    const data = getBundledFile(target.section.file);
+    if (!data) { toast(`File ${target.section.file} tidak ditemukan.`); return; }
+    openData(data, target.section.title, target.book.title || manifest.title,
+      `section:${target.book.id}:${target.section.id}`, {
+        progressMeta: { kind: 'bundled', bookId: target.book.id, sectionId: target.section.id, file: target.section.file }
+      });
+    updateSectionNavigation();
+  }
+
+  previousSectionButton.addEventListener('click', () => navigateSection(-1));
+  nextSectionButton.addEventListener('click', () => navigateSection(1));
+  document.addEventListener('reader:book-loaded', updateSectionNavigation);
 
   function openData(data, title, bookTitle = 'Matsnawi', progressId = 'imported:unknown', options = {}) {
     const normalized = normalize(data, title);
@@ -168,6 +213,28 @@ export function initLibrary(app, toast) {
     });
     return button;
   }
+
+  function applyLibraryFilter() {
+    const query = (filterInput.value || '').trim().toLocaleLowerCase('id');
+    const cards = [...list.querySelectorAll('.library-book-group, .imported-book')];
+    let visible = 0;
+    cards.forEach((card) => {
+      const match = !query || card.textContent.toLocaleLowerCase('id').includes(query);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    let empty = list.querySelector('.library-filter-empty');
+    if (query && visible === 0) {
+      if (!empty) {
+        empty = document.createElement('p');
+        empty.className = 'empty-state library-filter-empty';
+        empty.textContent = 'Tidak ada koleksi yang cocok dengan pencarian.';
+        list.append(empty);
+      }
+    } else empty?.remove();
+  }
+
+  filterInput.addEventListener('input', applyLibraryFilter);
 
   function draw() {
     list.replaceChildren();
@@ -273,6 +340,8 @@ export function initLibrary(app, toast) {
         list.append(card);
       });
     }
+    applyLibraryFilter();
+    updateSectionNavigation();
   }
 
   input.addEventListener('change', async (event) => {
