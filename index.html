@@ -38,10 +38,21 @@
       </aside>
 
       <section class="reading-area">
-        <div class="reader-toolbar">
-          <button class="text-button" id="previousButton">← Sebelumnya</button>
-          <span id="progressLabel" class="progress-label">Bab 1 · Bait 1</span>
-          <button class="text-button" id="nextButton">Berikutnya →</button>
+        <div class="reader-toolbar-wrap">
+          <div class="reader-toolbar">
+            <button class="text-button" id="previousButton">← Sebelumnya</button>
+            <span id="progressLabel" class="progress-label">Bab 1 · Bait 1</span>
+            <button class="text-button" id="nextButton">Berikutnya →</button>
+          </div>
+          <div class="reading-progress" aria-label="Kemajuan membaca">
+            <span class="reading-progress-fill" id="readingProgressFill"></span>
+          </div>
+          <div class="reading-progress-meta"><span id="readingProgressText">0 dari 0 bait</span><button class="text-button jump-toggle" id="jumpToggle" aria-expanded="false">Lompat ke bait⌄</button></div>
+          <form class="jump-form" id="jumpForm" hidden>
+            <label for="jumpVerseInput">Nomor bait</label>
+            <input id="jumpVerseInput" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 12" required>
+            <button type="submit">Buka</button>
+          </form>
         </div>
 
         <article class="reading-page" id="readingPage">
@@ -58,9 +69,32 @@
           <button class="round-button" id="fontUp" aria-label="Perbesar teks">A+</button>
           <span class="toolbar-spacer"></span>
           <button class="round-button" id="bookmarkButton" aria-label="Simpan posisi">◇</button>
+          <button class="round-button" id="readingSettingsButton" aria-label="Pengaturan tampilan baca">Aa</button>
+          <button class="round-button" id="focusButton" aria-label="Aktifkan mode fokus">◉</button>
         </div>
       </section>
     </main>
+    <button class="focus-exit" id="focusExit" hidden>Keluar dari mode fokus</button>
+    <section class="reading-settings" id="readingSettings" aria-label="Pengaturan tampilan membaca" hidden>
+      <div class="settings-card">
+        <div class="settings-head"><strong>Tampilan Membaca</strong><button class="icon-button small" id="closeReadingSettings" aria-label="Tutup pengaturan">×</button></div>
+        <label class="setting-row" for="fontFamilySelect"><span>Jenis huruf</span>
+          <select id="fontFamilySelect">
+            <option value="literata">Literata — Sastra</option>
+            <option value="georgia">Georgia — Klasik</option>
+            <option value="serif">Serif — Sistem</option>
+            <option value="system">Sans-serif — Modern</option>
+          </select>
+        </label>
+        <label class="setting-row" for="lineSpacingSelect"><span>Jarak antarbaris</span>
+          <select id="lineSpacingSelect"><option value="1.6">Rapat</option><option value="1.8">Normal</option><option value="2">Lapang</option><option value="2.2">Sangat lapang</option></select>
+        </label>
+        <label class="setting-row setting-range" for="readingWidthRange"><span>Lebar teks <output id="readingWidthLabel">690 px</output></span>
+          <input id="readingWidthRange" type="range" min="480" max="900" step="10" value="690">
+        </label>
+        <p class="settings-hint">Pengaturan tersimpan otomatis di perangkat ini.</p>
+      </div>
+    </section>
     <div class="sidebar-scrim" id="sidebarScrim"></div>
     <section class="search-panel" id="searchPanel" aria-label="Pencarian bait" hidden>
       <div class="search-card">
