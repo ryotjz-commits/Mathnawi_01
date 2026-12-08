@@ -128,3 +128,13 @@ Manifest `src/data/library.json` kini berisi 5 bab, masing-masing dengan 2 subba
 - Sepuluh subbab lainnya memakai file `*-sample.json` berisi dua bait placeholder yang diberi label DATA CONTOH. Teks tersebut bukan bait asli atau terjemahan Rumi.
 - Ganti isi file contoh dengan data bait yang sudah diverifikasi, lalu sesuaikan `title`, `description`, dan `file` pada `src/data/library.json`.
 - Urutan bab dan subbab pada `library.json` menentukan urutan navigasi.
+
+
+## Upgrade 10 — Sidebar Hierarkis & Pemulihan Sesi
+
+- Daftar isi di sidebar disusun sebagai hierarki Bab → Subbab → Bait.
+- Setiap Bab dan Subbab menggunakan elemen collapse/expand sehingga daftar panjang dapat diringkas.
+- Tombol bait langsung membuka subbab terkait, memilih bait, dan menggulir ke lokasinya.
+- Panel atas dan bawah memiliki tombol ciutkan/buka kembali yang responsif; status keduanya disimpan di perangkat.
+- Bacaan terakhir (termasuk bab, subbab, bait, dan posisi gulir) disimpan otomatis. Saat aplikasi dibuka lagi, aplikasi mencoba memulihkan sesi terakhir yang masih tersedia.
+- Penyimpanan sesi terakhir menggunakan `matsnawi-last-session-v1`; preferensi panel menggunakan `matsnawi-toolbar-panels-v1`.
