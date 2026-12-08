@@ -108,3 +108,23 @@ Progress dihitung berdasarkan posisi baca terakhir (bait yang sedang dibuka ikut
 - Menu “Lompat ke bait” membuka input nomor bait pada subbab yang sedang dibaca. Pencarian mencocokkan nomor `id`/`number`; jika tidak ada, nomor urut bait digunakan.
 - Setelah berpindah melalui tombol Sebelumnya/Berikutnya atau lompat bait, bait aktif tetap ditandai dan digulir ke area baca.
 - Posisi bacaan tetap disimpan otomatis dan dapat dilanjutkan dari bagian “Lanjutkan Membaca” di rak buku.
+
+## Upgrade 9 — Navigasi Antar-Subbab & Pencarian Rak Buku
+
+- Menambahkan navigasi subbab sebelumnya/berikutnya di area pembaca.
+- Navigasi mengikuti urutan buku dan subbab pada `src/data/library.json`.
+- Posisi baca setiap subbab tetap terpisah karena setiap subbab memakai `progressId` sendiri.
+- Menambahkan pencarian koleksi pada rak buku untuk menyaring bab, subbab, dan naskah JSON lokal.
+- Navigasi antar-subbab otomatis nonaktif saat membaca EPUB atau naskah lokal yang tidak tercatat pada manifest.
+
+Untuk menambah subbab baru, daftarkan objeknya pada `sections` di `src/data/library.json` dan letakkan file JSON di `src/data/`. Urutan pada manifest menjadi urutan tombol subbab sebelumnya/berikutnya.
+
+
+## Contoh Rak Buku 5 Bab (Upgrade 9.1)
+
+Manifest `src/data/library.json` kini berisi 5 bab, masing-masing dengan 2 subbab, untuk menguji tampilan rak buku, pencarian, progress gabungan per bab, serta tombol subbab sebelumnya/berikutnya.
+
+- `bab1-sub1.json` tetap merupakan naskah asli yang sudah tersedia (34 bait).
+- Sepuluh subbab lainnya memakai file `*-sample.json` berisi dua bait placeholder yang diberi label DATA CONTOH. Teks tersebut bukan bait asli atau terjemahan Rumi.
+- Ganti isi file contoh dengan data bait yang sudah diverifikasi, lalu sesuaikan `title`, `description`, dan `file` pada `src/data/library.json`.
+- Urutan bab dan subbab pada `library.json` menentukan urutan navigasi.

@@ -48,6 +48,11 @@
             <span class="reading-progress-fill" id="readingProgressFill"></span>
           </div>
           <div class="reading-progress-meta"><span id="readingProgressText">0 dari 0 bait</span><button class="text-button jump-toggle" id="jumpToggle" aria-expanded="false">Lompat ke bait⌄</button></div>
+          <div class="section-navigation" id="sectionNavigation" aria-label="Navigasi antar subbab">
+            <button class="section-nav-button" id="previousSectionButton" type="button" disabled>← Subbab sebelumnya</button>
+            <span id="sectionPositionLabel">Subbab 1</span>
+            <button class="section-nav-button" id="nextSectionButton" type="button" disabled>Subbab berikutnya →</button>
+          </div>
           <form class="jump-form" id="jumpForm" hidden>
             <label for="jumpVerseInput">Nomor bait</label>
             <input id="jumpVerseInput" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 12" required>
@@ -112,6 +117,7 @@
           <button class="icon-button small" id="closeLibrary" aria-label="Tutup rak buku">×</button>
         </div>
         <p class="library-intro">Kumpulan bab dan subbab yang tersedia di perangkat ini.</p>
+        <label class="library-filter-wrap"><span class="visually-hidden">Cari koleksi</span><input id="libraryFilter" class="library-filter" type="search" placeholder="Cari bab, subbab, atau naskah…" autocomplete="off"></label>
         <div id="libraryList" class="library-list"></div>
         <label class="file-button library-import">+ Tambahkan JSON
           <input id="jsonInput" type="file" accept=".json,application/json">
