@@ -372,3 +372,121 @@ body.focus-mode .verse.is-current { border-left:0; background:transparent; }
   .section-nav-button { padding:7px 7px; font-size:9px; }
   .section-navigation { gap:5px; }
 }
+
+/* Sidebar hierarkis: Bab > Subbab > Bait, semuanya dapat diciutkan */
+.sidebar-tree-heading {
+  flex: 0 0 auto;
+  margin: 0 4px 10px;
+  color: var(--muted);
+  font: 700 9px/1.4 Inter,system-ui,sans-serif;
+  letter-spacing: .15em;
+}
+.chapter-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: start;
+  gap: 7px;
+  padding: 0 2px 16px;
+  overscroll-behavior: contain;
+}
+.toc-book, .toc-section { min-width: 0; }
+.toc-book {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.toc-book > summary, .toc-section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+.toc-book > summary::-webkit-details-marker,
+.toc-section > summary::-webkit-details-marker { display: none; }
+.toc-book > summary::before, .toc-section > summary::before {
+  content: '+';
+  flex: 0 0 12px;
+  color: var(--accent);
+  font-size: 15px;
+  text-align: center;
+}
+.toc-book[open] > summary::before, .toc-section[open] > summary::before { content: '−'; }
+.toc-book-summary { padding: 12px 10px; color: var(--ink); font-size: 12px; font-weight: 700; }
+.toc-section {
+  margin: 0 7px 7px 15px;
+  border-left: 1px solid var(--line);
+}
+.toc-section-summary {
+  padding: 9px 8px;
+  color: var(--muted);
+  font-size: 11px;
+  border-radius: 7px;
+}
+.toc-section-summary.active { color: var(--accent); font-weight: 700; }
+.toc-count { flex: 0 0 auto; color: var(--muted); font-size: 9px; font-weight: 500; white-space: nowrap; }
+.toc-verse-list { display: grid; gap: 2px; padding: 2px 5px 9px 22px; }
+.toc-open-section {
+  justify-self: start;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 5px 9px;
+  margin: 2px 0 5px;
+  color: var(--accent);
+  background: var(--surface);
+  font-size: 9px;
+}
+.toc-inner-chapter { padding: 7px 5px 3px; color: var(--muted); font-size: 9px; font-weight: 700; }
+.toc-verse {
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 8px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  font-size: 10px;
+}
+.toc-verse:active, .toc-verse.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); font-weight: 700; }
+
+/* Panel atas dan bawah dapat dibuka-tutup pada ponsel maupun desktop */
+.toolbar-fold-button {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1;
+}
+.topbar.is-collapsed {
+  height: 38px;
+  min-height: 38px;
+  justify-content: center;
+  padding: 4px 12px;
+}
+.topbar.is-collapsed > :not(#topbarToggle) { display: none; }
+.topbar.is-collapsed #topbarToggle { width: 48px; height: 27px; }
+.bottom-toolbar.is-collapsed {
+  min-height: 39px;
+  height: 39px;
+  justify-content: center;
+  padding: 4px 12px calc(4px + env(safe-area-inset-bottom));
+}
+.bottom-toolbar.is-collapsed > :not(#bottomToolbarToggle) { display: none; }
+.bottom-toolbar.is-collapsed #bottomToolbarToggle { width: 48px; height: 26px; }
+@media (max-width: 480px) {
+  .topbar { gap: 9px; padding-inline: 12px; }
+  .topbar.is-collapsed { padding-inline: 8px; }
+  .bottom-toolbar { gap: clamp(7px, 2.5vw, 14px); padding-inline: 12px; }
+  .toolbar-fold-button { width: 30px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topbar, .bottom-toolbar { transition: min-height .18s ease, height .18s ease, padding .18s ease; }
+}

@@ -7,6 +7,7 @@ import { initBookmark } from './modules/bookmark.js';
 import { initEpub } from './modules/epub.js';
 import { initSearch } from './modules/search.js';
 import { initLibrary } from './modules/library.js';
+import { initToolbarPanels } from './modules/toolbarPanels.js';
 
 const app = {
   chapters: [],
@@ -32,3 +33,4 @@ initBookmark(app, toast);
 initEpub(app, toast);
 initSearch(app);
 initLibrary(app, toast);
+initToolbarPanels();
