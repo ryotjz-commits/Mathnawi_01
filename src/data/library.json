@@ -50,12 +50,6 @@
           "title": "Subbab 1 — Pembukaan",
           "file": "bab3-sub1-sample.json",
           "description": "Data contoh · ganti dengan naskah asli"
-        },
-        {
-          "id": "bab3-sub2",
-          "title": "Subbab 2 — Lanjutan",
-          "file": "bab3-sub2-sample.json",
-          "description": "Data contoh · ganti dengan naskah asli"
         }
       ]
     },
