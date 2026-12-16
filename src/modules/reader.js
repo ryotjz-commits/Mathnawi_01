@@ -1,4 +1,4 @@
-import from '../data/bab1-sub1.json';
+import sample from '../data/bab1-sub1.json';
 
 const PROGRESS_KEY = 'matsnawi-reading-progress-v2';
 const LEGACY_PROGRESS_KEY = 'matsnawi-progress';
