@@ -1,0 +1,144 @@
+{
+  "title": "Matsnawi",
+  "description": "volume 1",
+  "books": [
+    {
+      "id": "book-1",
+      "title": "Bab 1 — Suling Bambu",
+      "description": "",
+      "sections": [
+        {
+          "id": "bab1-sub1",
+          "title": "Subbab 1 — Suling Bambu",
+          "file": "bab1-sub1.json",
+          "description": ""
+        },
+        {
+          "id": "bab1-sub2",
+          "title": "Subbab 2.",
+          "file": "bab1-sub2.json",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "book-2",
+      "title": "Bab 1",
+      "description": "",
+      "sections": [
+        {
+          "id": "bab2-sub1",
+          "title": "Subbab 1 — Pembukaan",
+          "file": "bab2-sub1.json",
+          "description": ""
+        },
+        {
+          "id": "bab2-sub2",
+          "title": "Subbab 2",
+          "file": "bab2-sub2.json",
+          "description": ""
+        },
+                {
+          "id": "bab2-sub3",
+          "title": "Subbab 3",
+          "file": "bab2-sub2.json",
+          "description": ""
+        },
+                {
+          "id": "bab2-sub4",
+          "title": "Subbab 4",
+          "file": "bab2-sub2.json",
+          "description": ""
+        },
+                {
+          "id": "bab2-sub5",
+          "title": "Subbab 5",
+          "file": "bab2-sub2.json",
+          "description": ""
+        },
+                {
+          "id": "bab2-sub6",
+          "title": "Subbab 6",
+          "file": "bab2-sub2.json",
+          "description": ""
+        },
+                {
+          "id": "bab2-sub7",
+          "title": "Subbab 7",
+          "file": "bab2-sub2.json",
+          "description": ""
+        },
+                {
+          "id": "bab2-sub8",
+          "title": "Subbab 8",
+          "file": "bab2-sub2.json",
+          "description": ""
+        },
+                {
+          "id": "bab2-sub9",
+          "title": "Subbab 2",
+          "file": "bab2-sub2.json",
+          "description": ""
+        }
+        
+      ]
+    },
+    {
+      "id": "book-3",
+      "title": "Bab 3 ",
+      "description": "",
+      "sections": [
+        {
+          "id": "bab3-sub1",
+          "title": "Subbab 1 — Pembukaan",
+          "file": "bab3-sub1.json",
+          "description": ""
+        },
+        {
+          "id": "book-4",
+          "title": "Subbab ",
+          "file": "bab3-sub2.json",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "book-4",
+      "title": "Bab 4",
+      "description": "",
+      "sections": [
+        {
+          "id": "bab4-sub1",
+          "title": "Subbab 1",
+          "file": "bab4-sub1.json",
+          "description": ""
+        },
+        {
+          "id": "bab4-sub2",
+          "title": "Subbab 2",
+          "file": "bab4-sub2.json",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "book-5",
+      "title": "Bab 5",
+      "description": "",
+      "sections": [
+        {
+          "id": "bab5-sub1",
+          "title": "Subbab 1 — Pembukaan",
+          "file": "bab5-sub1.json",
+          "description": ""
+        },
+        {
+          "id": "bab5-sub2",
+          "title": "Subbab 2",
+          "file": "bab5-sub2.json",
+          "description": ""
+        }
+      ]
+    }
+  ]
+}
