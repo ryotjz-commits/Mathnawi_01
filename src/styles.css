@@ -375,6 +375,21 @@ body.focus-mode .verse.is-current { border-left:0; background:transparent; }
   .section-nav-button { padding:7px 7px; font-size:9px; }
   .section-navigation { gap:5px; }
 }
+.section-navigation-bottom {
+  margin: 26px 0 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.section-navigation-bottom[hidden] { display:none; }
+.section-navigation-bottom .section-nav-button {
+  min-width: 104px;
+  padding: 10px 14px;
+  font-size: 11px;
+}
+@media (max-width:380px) {
+  .section-navigation-bottom .section-nav-button { min-width: 88px; padding:9px 8px; }
+}
 
 /* Sidebar hierarkis: Bab > Subbab > Bait, semuanya dapat diciutkan */
 .sidebar-tree-heading {
