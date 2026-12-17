@@ -134,3 +134,7 @@ Jalankan pemeriksaan integritas data dengan `npm run validate:data` sebelum buil
 - Panel atas dan bawah memiliki tombol ciutkan/buka kembali yang responsif; status keduanya disimpan di perangkat.
 - Bacaan terakhir (termasuk bab, subbab, bait, dan posisi gulir) disimpan otomatis. Saat aplikasi dibuka lagi, aplikasi mencoba memulihkan sesi terakhir yang masih tersedia.
 - Penyimpanan sesi terakhir menggunakan `matsnawi-last-session-v1`; preferensi panel menggunakan `matsnawi-toolbar-panels-v1`.
+
+### Navigasi akhir subbab
+
+Di bagian paling bawah setelah bait terakhir setiap subbab tersedia tombol **Kembali** dan **Lanjutkan**. Tombol tersebut membuka subbab sebelumnya atau berikutnya sesuai urutan pada `src/data/library.json`. Tombol akan nonaktif jika tidak ada subbab sebelum/sesudahnya.
