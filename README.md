@@ -120,15 +120,11 @@ Progress dihitung berdasarkan posisi baca terakhir (bait yang sedang dibuka ikut
 Untuk menambah subbab baru, daftarkan objeknya pada `sections` di `src/data/library.json` dan letakkan file JSON di `src/data/`. Urutan pada manifest menjadi urutan tombol subbab sebelumnya/berikutnya.
 
 
-## Contoh Rak Buku 5 Bab (Upgrade 9.1)
+## Status koleksi bawaan
 
-Manifest `src/data/library.json` kini berisi 5 bab, masing-masing dengan 2 subbab, untuk menguji tampilan rak buku, pencarian, progress gabungan per bab, serta tombol subbab sebelumnya/berikutnya.
+Rak buku dikendalikan oleh `src/data/library.json`. Hanya subbab yang file JSON-nya tersedia yang ditampilkan. Beberapa entri contoh yang sebelumnya menunjuk ke file yang tidak ada telah dihapus dari manifest agar tidak menghasilkan tautan bacaan rusak. File contoh lain yang belum didaftarkan tetap tersimpan di `src/data/` dan dapat ditambahkan setelah isi serta judulnya diverifikasi. Data contoh bukan pengganti naskah asli Rumi.
 
-- `bab1-sub1.json` tetap merupakan naskah asli yang sudah tersedia (34 bait).
-- Sepuluh subbab lainnya memakai file `*-sample.json` berisi dua bait placeholder yang diberi label DATA CONTOH. Teks tersebut bukan bait asli atau terjemahan Rumi.
-- Ganti isi file contoh dengan data bait yang sudah diverifikasi, lalu sesuaikan `title`, `description`, dan `file` pada `src/data/library.json`.
-- Urutan bab dan subbab pada `library.json` menentukan urutan navigasi.
-
+Jalankan pemeriksaan integritas data dengan `npm run validate:data` sebelum build. Pemeriksaan ini memvalidasi sintaks JSON, ID manifest, format data, dan keberadaan setiap file subbab yang didaftarkan.
 
 ## Upgrade 10 — Sidebar Hierarkis & Pemulihan Sesi
 
