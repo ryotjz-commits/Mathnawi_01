@@ -85,6 +85,10 @@ export function initLibrary(app, toast) {
   const previousSectionButton = document.querySelector('#previousSectionButton');
   const nextSectionButton = document.querySelector('#nextSectionButton');
   const sectionPositionLabel = document.querySelector('#sectionPositionLabel');
+  const previousSectionBottomButton = document.querySelector('#previousSectionBottomButton');
+  const nextSectionBottomButton = document.querySelector('#nextSectionBottomButton');
+  const sectionBottomPositionLabel = document.querySelector('#sectionBottomPositionLabel');
+  const sectionNavigationBottom = document.querySelector('#sectionNavigationBottom');
 
   const close = () => { panel.hidden = true; };
   document.querySelector('#libraryButton').addEventListener('click', () => { filterInput.value = ''; draw(); panel.hidden = false; });
@@ -107,14 +111,23 @@ export function initLibrary(app, toast) {
       ? sections.findIndex(({ book, section }) => book.id === meta.bookId && section.id === meta.sectionId)
       : -1;
     const current = currentIndex >= 0 ? sections[currentIndex] : null;
-    previousSectionButton.disabled = currentIndex <= 0;
-    nextSectionButton.disabled = currentIndex < 0 || currentIndex >= sections.length - 1;
+    const hasPrevious = currentIndex > 0;
+    const hasNext = currentIndex >= 0 && currentIndex < sections.length - 1;
+    previousSectionButton.disabled = !hasPrevious;
+    nextSectionButton.disabled = !hasNext;
+    previousSectionBottomButton.disabled = !hasPrevious;
+    nextSectionBottomButton.disabled = !hasNext;
     sectionPositionLabel.textContent = current
       ? `Subbab ${currentIndex + 1} / ${sections.length}`
       : 'Naskah lokal';
-    previousSectionButton.title = currentIndex > 0 ? sections[currentIndex - 1].section.title : 'Tidak ada subbab sebelumnya';
-    nextSectionButton.title = currentIndex >= 0 && currentIndex < sections.length - 1
-      ? sections[currentIndex + 1].section.title : 'Tidak ada subbab berikutnya';
+    sectionBottomPositionLabel.textContent = current
+      ? `Subbab ${currentIndex + 1} / ${sections.length}`
+      : 'Naskah lokal';
+    sectionNavigationBottom.hidden = !current;
+    previousSectionButton.title = hasPrevious ? sections[currentIndex - 1].section.title : 'Tidak ada subbab sebelumnya';
+    nextSectionButton.title = hasNext ? sections[currentIndex + 1].section.title : 'Tidak ada subbab berikutnya';
+    previousSectionBottomButton.title = previousSectionButton.title;
+    nextSectionBottomButton.title = nextSectionButton.title;
   }
 
   function navigateSection(direction) {
@@ -135,6 +148,8 @@ export function initLibrary(app, toast) {
 
   previousSectionButton.addEventListener('click', () => navigateSection(-1));
   nextSectionButton.addEventListener('click', () => navigateSection(1));
+  previousSectionBottomButton.addEventListener('click', () => navigateSection(-1));
+  nextSectionBottomButton.addEventListener('click', () => navigateSection(1));
   document.addEventListener('reader:book-loaded', updateSectionNavigation);
 
   // Buka subbab yang dirujuk bookmark/catatan, lalu lompat ke bait tersimpan.
