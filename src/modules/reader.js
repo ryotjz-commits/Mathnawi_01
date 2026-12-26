@@ -105,6 +105,12 @@ export function initReader(app, toast) {
   }, { passive: true });
   window.addEventListener('pagehide', saveLastSession);
 
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('.verse-menu-wrap')) return;
+    document.querySelectorAll('.verse-menu-actions').forEach((menu) => { menu.hidden = true; });
+    document.querySelectorAll('.verse-menu-trigger').forEach((button) => button.setAttribute('aria-expanded', 'false'));
+  });
+
   function render() {
     const chapter = app.chapters[app.chapterIndex];
     if (!chapter) return;
@@ -146,15 +152,23 @@ export function initReader(app, toast) {
       }
 
       const actions = document.createElement('div');
-      actions.className = 'verse-action-bar';
+      actions.className = 'verse-menu-actions';
+      actions.setAttribute('role', 'menu');
+      actions.hidden = true;
       const detailPanels = document.createElement('div');
       detailPanels.className = 'verse-detail-panels';
 
+      function makeMenuItem(label, className = 'detail-toggle') {
+        const button = document.createElement('button');
+        button.className = className;
+        button.type = 'button';
+        button.textContent = label;
+        button.setAttribute('role', 'menuitem');
+        return button;
+      }
+
       if (verse.inggris) {
-        const toggle = document.createElement('button');
-        toggle.className = 'detail-toggle';
-        toggle.type = 'button';
-        toggle.textContent = 'EN';
+        const toggle = makeMenuItem('EN');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', 'Tampilkan teks bahasa Inggris');
         const panel = document.createElement('div');
@@ -179,10 +193,7 @@ export function initReader(app, toast) {
       }
 
       if (verse.description) {
-        const toggle = document.createElement('button');
-        toggle.className = 'detail-toggle';
-        toggle.type = 'button';
-        toggle.textContent = 'TAFSIR';
+        const toggle = makeMenuItem('TAFSIR');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', 'Tampilkan tafsir dan keterangan');
         const panel = document.createElement('div');
@@ -206,18 +217,12 @@ export function initReader(app, toast) {
         detailPanels.append(panel);
       }
 
-      const markButton = document.createElement('button');
-      markButton.type = 'button';
-      markButton.className = 'verse-tool-button verse-bookmark-toggle';
+      const markButton = makeMenuItem('◇ Simpan bait', 'verse-tool-button verse-bookmark-toggle');
       markButton.dataset.action = 'bookmark';
       markButton.dataset.verseIndex = String(index);
-      markButton.textContent = '◇ Simpan bait';
-      const noteButton = document.createElement('button');
-      noteButton.type = 'button';
-      noteButton.className = 'verse-tool-button';
+      const noteButton = makeMenuItem('✎ Catatan pribadi', 'verse-tool-button');
       noteButton.dataset.action = 'toggle-note';
       noteButton.dataset.verseIndex = String(index);
-      noteButton.textContent = '✎ Catatan pribadi';
       actions.append(markButton, noteButton);
 
       const noteEditor = document.createElement('div');
@@ -236,9 +241,33 @@ export function initReader(app, toast) {
       noteSave.textContent = 'Simpan catatan';
       noteEditor.append(noteInput, noteSave);
 
-      content.append(actions);
+      const menuWrap = document.createElement('div');
+      menuWrap.className = 'verse-menu-wrap';
+      const menuTrigger = document.createElement('button');
+      menuTrigger.type = 'button';
+      menuTrigger.className = 'verse-menu-trigger';
+      menuTrigger.setAttribute('aria-label', 'Buka menu bait');
+      menuTrigger.setAttribute('aria-haspopup', 'menu');
+      menuTrigger.setAttribute('aria-expanded', 'false');
+      menuTrigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>';
+      menuTrigger.addEventListener('click', () => {
+        const opening = actions.hidden;
+        document.querySelectorAll('.verse-menu-actions').forEach((menu) => { menu.hidden = true; });
+        document.querySelectorAll('.verse-menu-trigger').forEach((button) => button.setAttribute('aria-expanded', 'false'));
+        actions.hidden = !opening;
+        menuTrigger.setAttribute('aria-expanded', String(opening));
+      });
+      actions.addEventListener('click', (event) => {
+        if (event.target.closest('button')) {
+          actions.hidden = true;
+          menuTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+      menuWrap.append(menuTrigger, actions);
+
       if (detailPanels.childElementCount) content.append(detailPanels);
-      content.append(noteEditor);
+      content.append(noteEditor, menuWrap);
+
       block.append(number, content);
       container.append(block);
     });
