@@ -280,6 +280,39 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   padding: 6px 0 10px;
 }
+/* Navigasi bait mengambang: tetap terlihat saat halaman digulir. */
+.reader-toolbar {
+  position: relative;
+  justify-content: center;
+  min-height: 48px;
+}
+.reader-toolbar .progress-label { text-align: center; }
+.reader-nav-button {
+  position: fixed;
+  z-index: 16;
+  bottom: max(88px, calc(env(safe-area-inset-bottom) + 78px));
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: 50%;
+  background: var(--surface-glass);
+  color: var(--accent);
+  box-shadow: var(--shadow-md), var(--inner-highlight);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  font: 400 29px/1 'Inter', sans-serif;
+  transition: transform .18s ease, background .18s ease, opacity .18s ease;
+}
+#previousButton { transform: translateX(calc(-50% - 31px)); }
+#nextButton { transform: translateX(calc(-50% + 31px)); }
+.reader-nav-button:active { scale: .92; }
+.reader-nav-button:disabled { opacity: .35; cursor: not-allowed; }
+.reader-nav-button:focus-visible { outline-offset: 4px; }
+
 .progress-label { color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .reading-progress { height: 3px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .reading-progress-fill {
