@@ -38,12 +38,35 @@
         </div>
         <div class="sidebar-tabs" role="tablist" aria-label="Navigasi perpustakaan">
           <button class="sidebar-tab is-active" id="tocTab" type="button" role="tab" aria-selected="true" aria-controls="tocPanel">Daftar Isi</button>
-          <button class="sidebar-tab" id="savedTab" type="button" role="tab" aria-selected="false" aria-controls="savedPanel">Tersimpan & Catatan</button>
+          <button class="sidebar-tab" id="navTab" type="button" role="tab" aria-selected="false" aria-controls="navPanel">Navigasi</button>
+          <button class="sidebar-tab" id="savedTab" type="button" role="tab" aria-selected="false" aria-controls="savedPanel">Tersimpan</button>
         </div>
         <div class="sidebar-content" id="sidebarContent">
           <section class="sidebar-tab-panel" id="tocPanel" role="tabpanel" aria-labelledby="tocTab">
             <div class="sidebar-tree-heading">BAB · SUBBAB · BAIT</div>
             <div id="chapterList" class="chapter-list"></div>
+          </section>
+          <section class="sidebar-tab-panel sidebar-navigation-panel" id="navPanel" role="tabpanel" aria-labelledby="navTab" hidden>
+            <div class="sidebar-tree-heading">POSISI MEMBACA</div>
+            <div class="sidebar-current-position" id="progressLabel">Bab 1 · Bait 1</div>
+            <div class="reading-progress sidebar-reading-progress" aria-label="Kemajuan membaca">
+              <span class="reading-progress-fill" id="readingProgressFill"></span>
+            </div>
+            <div class="reading-progress-meta sidebar-progress-meta">
+              <span id="readingProgressText">0 dari 0 bait</span>
+              <button class="text-button jump-toggle" id="jumpToggle" aria-expanded="false" type="button">Lompat ke bait ⌄</button>
+            </div>
+            <form class="jump-form sidebar-jump-form" id="jumpForm" hidden>
+              <label for="jumpVerseInput">Nomor bait</label>
+              <input id="jumpVerseInput" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 12" required>
+              <button type="submit">Buka</button>
+            </form>
+            <div class="sidebar-tree-heading sidebar-section-heading">PINDAH SUBBAB</div>
+            <div class="section-navigation sidebar-section-navigation" id="sectionNavigation" aria-label="Navigasi antar subbab">
+              <button class="section-nav-button" id="previousSectionButton" type="button" disabled aria-label="Subbab sebelumnya" title="Subbab sebelumnya">‹</button>
+              <span id="sectionPositionLabel">Subbab 1 / 6</span>
+              <button class="section-nav-button" id="nextSectionButton" type="button" disabled aria-label="Subbab berikutnya" title="Subbab berikutnya">›</button>
+            </div>
           </section>
           <section class="sidebar-tab-panel" id="savedPanel" role="tabpanel" aria-labelledby="savedTab" hidden>
             <div class="sidebar-tree-heading">BAIT TERSIMPAN · CATATAN PRIBADI</div>
@@ -63,26 +86,8 @@
         <div class="reader-toolbar-wrap">
           <div class="reader-toolbar">
             <button class="reader-nav-button" id="previousButton" type="button" aria-label="Bait sebelumnya" title="Bait sebelumnya"><span aria-hidden="true">‹</span></button>
-            <span id="progressLabel" class="progress-label">Bab 1 · Bait 1</span>
             <button class="reader-nav-button" id="nextButton" type="button" aria-label="Bait selanjutnya" title="Bait selanjutnya"><span aria-hidden="true">›</span></button>
           </div>
-          <div class="reading-progress" aria-label="Kemajuan membaca">
-            <span class="reading-progress-fill" id="readingProgressFill"></span>
-          </div>
-          <div class="reading-progress-meta">
-            <span id="readingProgressText">0 dari 0 bait</span>
-            <button class="text-button jump-toggle" id="jumpToggle" aria-expanded="false">Lompat ke bait ⌄</button>
-          </div>
-          <div class="section-navigation" id="sectionNavigation" aria-label="Navigasi antar subbab">
-            <button class="section-nav-button" id="previousSectionButton" type="button" disabled>← Subbab sebelumnya</button>
-            <span id="sectionPositionLabel">Subbab 1</span>
-            <button class="section-nav-button" id="nextSectionButton" type="button" disabled>Subbab berikutnya →</button>
-          </div>
-          <form class="jump-form" id="jumpForm" hidden>
-            <label for="jumpVerseInput">Nomor bait</label>
-            <input id="jumpVerseInput" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 12" required>
-            <button type="submit">Buka</button>
-          </form>
         </div>
 
         <article class="reading-page" id="readingPage">
