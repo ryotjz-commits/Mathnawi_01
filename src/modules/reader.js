@@ -132,6 +132,14 @@ export function initReader(app, toast) {
       block.className = 'verse';
       block.id = `verse-${index}`;
       block.classList.toggle('is-current', index === app.verseIndex);
+      // Menyentuh area bait menjadikannya posisi baca aktif, sehingga label,
+      // progress, highlight bait, dan penanda aktif di sidebar ikut diperbarui.
+      block.addEventListener('click', (event) => {
+        if (event.target.closest('.verse-menu-wrap, .personal-note-editor, button, textarea, input, a')) return;
+        if (app.verseIndex === index) return;
+        app.verseIndex = index;
+        render();
+      });
 
       const number = document.createElement('span');
       number.className = 'verse-number';
