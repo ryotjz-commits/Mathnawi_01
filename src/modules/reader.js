@@ -149,14 +149,10 @@ export function initReader(app, toast) {
       content.className = 'verse-content';
 
       if (verse.indo || verse.text) {
-        const indoLabel = document.createElement('span');
-        indoLabel.className = 'verse-language';
-        indoLabel.textContent = 'INDONESIA';
-
         const indo = document.createElement('p');
         indo.className = 'verse-text verse-indo';
         indo.textContent = verse.indo || verse.text || '';
-        content.append(indoLabel, indo);
+        content.append(indo);
       }
 
       const actions = document.createElement('div');

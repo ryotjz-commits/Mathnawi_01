@@ -1,10 +1,19 @@
-const STORAGE_KEY = 'matsnawi-reading-display-v1';
-const DEFAULTS = { size: 20, font: 'literata', line: '1.95', width: 690 };
+const STORAGE_KEY = 'matsnawi-reading-display-v2';
+const LEGACY_STORAGE_KEY = 'matsnawi-reading-display-v1';
+const DEFAULTS = { size: 20, font: 'system', line: '1.95', width: 690 };
 
 function readSettings() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    return { ...DEFAULTS, ...(saved && typeof saved === 'object' ? saved : {}) };
+    const current = localStorage.getItem(STORAGE_KEY);
+    const legacy = current ? null : JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || 'null');
+    const saved = current ? JSON.parse(current) : legacy;
+    const settings = { ...DEFAULTS, ...(saved && typeof saved === 'object' ? saved : {}) };
+    // Literata was the previous built-in default; migrate that default to the
+    // requested modern sans-serif while preserving size, line spacing and width.
+    if (!current && legacy?.font === 'literata') settings.font = DEFAULTS.font;
+    settings.size = Math.min(32, Math.max(10, Number(settings.size) || DEFAULTS.size));
+    if (!['literata', 'georgia', 'serif', 'system'].includes(settings.font)) settings.font = DEFAULTS.font;
+    return settings;
   } catch { return { ...DEFAULTS }; }
 }
 
@@ -40,7 +49,7 @@ export function initTypography(toast) {
   }
 
   document.querySelector('#fontDown').addEventListener('click', () => {
-    settings.size = Math.max(16, settings.size - 1); apply();
+    settings.size = Math.max(10, settings.size - 1); apply();
   });
   document.querySelector('#fontUp').addEventListener('click', () => {
     settings.size = Math.min(32, settings.size + 1); apply();
