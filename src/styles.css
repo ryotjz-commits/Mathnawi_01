@@ -424,7 +424,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .verse {
   display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px;
   align-items: start; scroll-margin-top: 104px;
-  padding: 28px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line-subtle);
   transition: background .24s ease, border-color .24s ease;
 }
@@ -497,13 +497,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   position: relative;
   display: flex;
   justify-content: flex-end;
-  margin-top: 14px;
+  margin-top: 8px;
 }
 .verse-menu-trigger {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
@@ -770,7 +770,7 @@ body.focus-mode .reading-page { margin: clamp(40px, 8vh, 92px) auto 88px; }
 @media (max-width: 600px) {
   .topbar { height: 62px; padding-inline: 12px; gap: 8px; }
   .reader-toolbar-wrap, .reading-page { width: calc(100% - 30px); }
-  .verse { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 24px 0; }
+  .verse { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
   .verse-number { width: 26px; height: 26px; border-radius: 8px; }
   .verse.is-current { margin-inline: -10px; padding-inline: 10px; }
   .reading-settings { place-items: end center; padding: 0; }
