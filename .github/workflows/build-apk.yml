@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -44,11 +43,38 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      # Apply branding AFTER Capacitor generates/synchronizes its default resources.
+      - name: Apply and verify Matsnawi Android branding
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="android-resources/app/src/main/res"
+          DST="android/app/src/main/res"
+
+          test -f "$SRC/mipmap-xxxhdpi/ic_launcher.png"
+          test -f "$SRC/mipmap-xxxhdpi/ic_launcher_foreground.png"
+          test -f "$SRC/mipmap-anydpi-v26/ic_launcher.xml"
+          test -f "$SRC/drawable-nodpi/splash.png"
+          test -f "$SRC/drawable/launch_background.xml"
+
+          # Overlay every custom resource onto the generated Android project.
+          cp -av "$SRC/." "$DST/"
+
+          # Ensure launcher and splash files in the final Android source are our assets.
+          cmp "$SRC/mipmap-xxxhdpi/ic_launcher.png" "$DST/mipmap-xxxhdpi/ic_launcher.png"
+          cmp "$SRC/mipmap-xxxhdpi/ic_launcher_foreground.png" "$DST/mipmap-xxxhdpi/ic_launcher_foreground.png"
+          cmp "$SRC/drawable-nodpi/splash.png" "$DST/drawable-nodpi/splash.png"
+          cmp "$SRC/drawable/launch_background.xml" "$DST/drawable/launch_background.xml"
+
+          echo "Verified custom Matsnawi launcher icon and splash resources:"
+          sha256sum "$DST/mipmap-xxxhdpi/ic_launcher.png" "$DST/drawable-nodpi/splash.png"
+          find "$DST" -maxdepth 2 -type f | grep -E 'ic_launcher|splash|launch_background' | sort
+
       - name: Build debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew clean assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -57,4 +83,3 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
-          
